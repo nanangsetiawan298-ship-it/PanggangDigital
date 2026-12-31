@@ -23,6 +23,9 @@ dialog{border:0;border-radius:18px;width:min(500px,94vw);padding:22px}dialog inp
 .stat b{font-size:clamp(34px,8vw,76px);line-height:1.05;font-weight:800}.stat span{display:block;font-size:clamp(13px,1.6vw,17px);margin-top:6px}
 #jam{font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.statgrid{gap:0;padding:20px 4px}.stat{padding:3px 6px}}
+body.org>*:not(#orgpage):not(dialog):not(.toast){display:none!important}#orgpage{display:none;padding-bottom:50px;min-height:100vh}body.org #orgpage{display:block}
+#orgpage nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:5;white-space:nowrap}#orgpage nav button{border:0;background:none;padding:8px 12px;border-radius:20px;cursor:pointer}#orgpage nav button.on{background:var(--forest);color:#fff}#orgpage nav .btn{background:var(--terra);margin-left:auto}
+#orgpage header{background:var(--forest) center/cover;color:#fff;padding:70px 0}#orgpage header h1{font:800 clamp(34px,7vw,68px)/1.1 'Plus Jakarta Sans',sans-serif;margin:0 0 10px}#orgpage header .btn{margin:6px 6px 0 0}
 </style></head>
 <body>
 <div class="topline"><div class="wrap"><span>✦ PORTAL INFORMASI WARGA · DUSUN PANGGANG</span><span>Kalurahan Bumirejo · Kapanewon Lendah · Kulon Progo</span></div></div>
@@ -45,8 +48,8 @@ dialog{border:0;border-radius:18px;width:min(500px,94vw);padding:22px}dialog inp
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ISI TIGA BARIS INI (lihat PANDUAN.txt)
-const SUPABASE_URL='https://kaycbhvxeqxsmdopzykp.supabase.co';
-const SUPABASE_KEY='sb_publishable_-LgggOBLFj_9xlVRPS_23g_bJNQPqg0';
+const SUPABASE_URL='';
+const SUPABASE_KEY='';
 let WA='085865345493';
 
 const $=i=>document.getElementById(i);
@@ -77,10 +80,12 @@ function render(){
  });
  $('auth').textContent=admin?'Keluar admin':'Masuk admin';
  if(db)terap();
+ if(admin||peran.length)$('auth').textContent='Keluar admin';
+ orgTampil();
 }
 async function muat(){
  const a=await db.from('konten').select().order('created_at',{ascending:false});
- if(a.error)return toast('Gagal memuat konten.');items=a.data;
+ if(a.error)return toast('Gagal memuat konten.');items=a.data;orgs=(await db.from('organisasi').select().order('nama')).data||[];
  const s=await db.from('pengaturan').select().eq('id',1).maybeSingle();if(s.data?.wa)WA=s.data.wa;render();
 }
 function form(judul,fields,simpan){
@@ -100,12 +105,13 @@ function edit(x){form(x.id?'Ubah konten':'Tambah konten',[['bagian','Bagian','se
  cek(x.id?await db.from('konten').update(o).eq('id',x.id):await db.from('konten').insert(o));muat()})}
 $('auth').onclick=async()=>{
  if(!db)return toast('Admin belum aktif. Ikuti PANDUAN.txt.');
- if(admin){await db.auth.signOut();admin=false;return render()}
- form('Masuk admin',[['email','Email','email'],['sandi','Kata sandi','password']],async f=>{cek(await db.auth.signInWithPassword({email:f.email.value,password:f.sandi.value}));await sesi();if(!admin){await db.auth.signOut();throw Error('Akun ini bukan admin.')}});
+ if(admin||peran.length){await db.auth.signOut();admin=false;peran=[];return render()}
+ form('Masuk admin',[['email','Email','email'],['sandi','Kata sandi','password']],async f=>{cek(await db.auth.signInWithPassword({email:f.email.value,password:f.sandi.value}));await sesi();if(!admin&&!peran.length){await db.auth.signOut();throw Error('Akun ini bukan admin.')}});
 };
 async function sesi(){
  const {data}=await db.auth.getUser();admin=false;
  if(data.user){const r=await db.from('admins').select().eq('user_id',data.user.id);admin=!!r.data?.length}
+ peran=data.user?((await db.from('org_admins').select().eq('user_id',data.user.id)).data||[]).map(x=>x.slug):[];
  render();
  const old=$('setwa');if(old)old.remove();
  if(admin){const b=el('button','Atur nomor WhatsApp',$('auth').parentNode);b.id='setwa';b.className='btn';b.onclick=()=>form('Nomor WhatsApp pengelola',[['wa','Nomor','tel',WA]],async f=>{cek(await db.from('pengaturan').upsert({id:1,wa:f.wa.value}));WA=f.wa.value})}
@@ -181,5 +187,61 @@ function potong(file,rasioAwal){return new Promise((selesai,gagal)=>{
 const jam=el('time',null,document.querySelector('.topline .wrap'));jam.id='jam';
 const detik=()=>jam.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' WIB';
 detik();setInterval(detik,1000);
+// ===== HALAMAN LEMBAGA (#org/nama) =====
+const TAB=['Beranda','Profil','Pengurus','Kegiatan','Agenda','Galeri','Kontak'];
+let orgs=[],peran=[],tab='Beranda';
+const oh=el('div',null,document.body);oh.id='orgpage';
+const slugOrg=()=>location.hash.startsWith('#org/')?location.hash.slice(5):'';
+const boleh=s=>admin||peran.includes(s);
+const daftar=el('div',null,document.querySelector('#pemerintahan'));daftar.className='wrap dyn';
+const knp=(t,p,f)=>{const b=el('button',t,p);b.className='btn';b.onclick=f;return b};
+function yakin(t,p,f){const b=knp(t,p,()=>{if(b.textContent==t)return b.textContent='Yakin?';f()})}
+async function beres(r){if(r.error)return toast('Gagal: '+r.error.message);await muat()}
+async function unggah(file){
+ if(file.type.startsWith('image')){file=await potong(file,4/3);if(!file)throw Error('Unggah dibatalkan.')}
+ const p=Date.now()+'.'+file.name.split('.').pop();cek(await db.storage.from('media').upload(p,file));
+ return {media:db.storage.from('media').getPublicUrl(p).data.publicUrl,tipe:file.type.startsWith('video')?'video':'foto'};
+}
+function ubahItem(x){form(x.id?'Ubah konten':'Tambah konten',[['judul','Judul','text',x.judul],['isi','Isi','area',x.isi],['file','Foto atau video','file'],['tautan','Tautan (https://)','url',x.tautan],['tanggal','Tanggal','date',x.tanggal]],async f=>{
+ if(!f.judul.value.trim())throw Error('Judul wajib diisi.');
+ let o={bagian:x.bagian,judul:f.judul.value,isi:f.isi.value,tautan:f.tautan.value,tanggal:f.tanggal.value||null};
+ if(f.file.files[0])Object.assign(o,await unggah(f.file.files[0]));
+ cek(x.id?await db.from('konten').update(o).eq('id',x.id):await db.from('konten').insert(o));muat()})}
+function ubahOrg(o){form(o?'Ubah lembaga':'Tambah lembaga',[['nama','Nama lembaga','text',o?.nama],['tentang','Tentang','area',o?.tentang],['file','Foto sampul','file']],async f=>{
+ const d={nama:f.nama.value.trim(),tentang:f.tentang.value};if(!d.nama)throw Error('Nama wajib diisi.');
+ if(f.file.files[0])d.foto=(await unggah(f.file.files[0])).media;
+ cek(o?await db.from('organisasi').update(d).eq('slug',o.slug):await db.from('organisasi').insert({...d,slug:d.nama.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}));muat()})}
+async function kelolaAdmin(o){
+ const r=await db.rpc('daftar_admin',{s:o.slug});if(r.error)return toast('Gagal: '+r.error.message);
+ form('Admin '+o.nama,[['email','Email akun yang sudah dibuat di Supabase','email']],async f=>{cek(await db.rpc('tambah_admin',{s:o.slug,e:f.email.value.trim()}));toast('Admin ditambahkan.')});
+ (r.data||[]).forEach(e=>{const p=el('p',e+' ',$('dlg'));yakin('Cabut',p,async()=>{const h=await db.rpc('hapus_admin',{s:o.slug,e});if(h.error)return toast('Gagal.');p.remove()})});
+}
+function orgTampil(){
+ daftar.textContent='';
+ orgs.forEach(o=>{const a=el('article',null,daftar);if(o.foto){const i=el('img',null,a);i.src=o.foto;i.alt=o.nama}
+  el('h3',o.nama,a);const l=el('a','Kunjungi halaman ↗',a);l.href='#org/'+o.slug});
+ if(admin)knp('+ Tambah lembaga',daftar,()=>ubahOrg());
+ const s=slugOrg();document.body.classList.toggle('org',!!s);oh.textContent='';if(!s)return;
+ const atas=el('nav',null,oh);const balik=el('a','← Padukuhan Panggang',atas);balik.href='#pemerintahan';
+ TAB.forEach(t=>{const b=el('button',t,atas);b.className=t==tab?'on':'';b.onclick=()=>{tab=t;orgTampil()}});
+ knp(admin||peran.length?'Keluar admin':'Masuk admin',atas,()=>$('auth').click());
+ const o=orgs.find(x=>x.slug==s);
+ if(!o){el('p',db?'Memuat, atau halaman lembaga belum tersedia.':'Database belum disambungkan.',oh).className='wrap';return}
+ const h=el('header',null,oh);if(o.foto)h.style.backgroundImage=`linear-gradient(90deg,#123026f0,#12302670),url("${o.foto}")`;
+ const w=el('div',null,h);w.className='wrap';el('h1',o.nama,w);el('p',o.tentang||'',w);
+ if(boleh(s))knp('Ubah profil & sampul',w,()=>ubahOrg(o));
+ if(admin){knp('Kelola admin',w,()=>kelolaAdmin(o));yakin('Hapus lembaga',w,async()=>{await db.from('konten').delete().like('bagian',`org:${s}:%`);location.hash='pemerintahan';beres(await db.from('organisasi').delete().eq('slug',s))})}
+ const box=el('div',null,oh);box.className='wrap dyn';
+ if(boleh(s)&&tab!='Beranda')knp('+ Tambah konten',box,()=>ubahItem({bagian:`org:${s}:${tab}`}));
+ const list=items.filter(x=>tab=='Beranda'?x.bagian.startsWith(`org:${s}:`):x.bagian==`org:${s}:${tab}`);
+ list.forEach(x=>{const a=el('article',null,box);
+  if(x.media){const m=el(x.tipe=='video'?'video':'img',null,a);m.src=x.media;if(x.tipe=='video')m.controls=true;else m.alt=x.judul}
+  el('h3',x.judul,a);el('small',[x.bagian.split(':')[2],x.tanggal].filter(Boolean).join(' · '),a);if(x.isi)el('p',x.isi,a);
+  if(/^https:\/\//.test(x.tautan||'')){const l=el('a','Buka tautan ↗',a);l.href=x.tautan;l.target='_blank';l.rel='noopener'}
+  if(boleh(s)){const p=el('div',null,a);knp('Ubah',p,()=>ubahItem(x));yakin('Hapus',p,async()=>beres(await db.from('konten').delete().eq('id',x.id)))}});
+ if(!list.length)el('p','Belum ada konten.',box);
+}
+addEventListener('hashchange',()=>{tab='Beranda';orgTampil();if(slugOrg())scrollTo(0,0);else document.getElementById(location.hash.slice(1))?.scrollIntoView()});
+orgTampil();
 if(db){muat();sesi()}
 </script></body></html>
