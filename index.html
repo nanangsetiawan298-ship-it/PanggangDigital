@@ -1,29 +1,29 @@
+Berikut adalah kode lengkap **`index.html`** (gaya portal Desa Krandegan dengan *slideshow* berita/artikel di bagian atas dan 10 ruang informasi Padukuhan Panggang yang dapat diisi langsung melalui **Mode Admin**) agar bisa langsung Anda salin dan simpan:
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portal Digital Padukuhan Panggang — Profil, Pemerintahan, Layanan Masyarakat, UMKM, Budaya, Fasilitas, Berita, Statistik, Galeri, dan Warga Perantau.">
-<title>PANGGANG DIGITAL — Portal Terpadu Padukuhan Panggang</title>
+<meta name="description" content="Website Resmi Padukuhan Panggang, Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo — Slideshow Berita, Portal Layanan, Profil, UMKM, Budaya, Statistik, Galeri, dan Warga Perantau.">
+<title>PANGGANG DIGITAL — Website Resmi Padukuhan Panggang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --primary: #064e3b;
-  --primary-mid: #047857;
-  --primary-light: #10b981;
-  --accent: #d97706;
-  --accent-soft: #fef3c7;
-  --bg: #f8fafc;
+  --navy: #0f294a;
+  --navy-dark: #091a30;
+  --blue: #0b5ed7;
+  --blue-light: #e7f1ff;
+  --amber: #f59e0b;
+  --bg: #f3f5f8;
   --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --shadow-sm: 0 4px 16px rgba(6, 78, 59, 0.06);
-  --shadow-md: 0 16px 40px rgba(6, 78, 59, 0.10);
-  --shadow-lg: 0 24px 60px rgba(6, 78, 59, 0.16);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #dbe2ea;
+  --shadow: 0 6px 20px rgba(15, 41, 74, 0.08);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -31,1176 +31,751 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.65;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.55;
   overflow-x: hidden;
 }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
-.wrap { width: min(1220px, calc(100% - 36px)); margin: auto; }
 
-/* TOPBAR TICKER */
-.topline { background: #042f2e; color: #ecfdf5; font-size: 13px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.topline .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.ticker-badge { background: var(--accent); color: #fff; font-weight: 800; font-size: 11px; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 99px; text-transform: uppercase; flex-shrink: 0; }
-.ticker-wrap { overflow: hidden; white-space: nowrap; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
-.ticker-text { display: inline-block; padding-left: 100%; animation: marquee 32s linear infinite; }
-.ticker-wrap:hover .ticker-text { animation-play-state: paused; }
-@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-/* NAVBAR */
-.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(15,23,42,0.07); transition: all 0.35s var(--ease); }
-.nav.scrolled { box-shadow: var(--shadow-sm); background: rgba(255,255,255,0.98); }
-.navin { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.brand { display: flex; align-items: center; gap: 11px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--primary); font-size: 17px; flex-shrink: 0; }
-.brandmark { height: 42px; width: 42px; border-radius: 13px; background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; display: grid; place-items: center; font-size: 19px; box-shadow: 0 8px 20px rgba(6,78,59,0.25); }
-.brand small { display: block; color: var(--muted); font-size: 10.5px; letter-spacing: 0.12em; font-weight: 700; text-transform: uppercase; }
-.links { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
-.links a { position: relative; padding: 5px 0; transition: color 0.25s; white-space: nowrap; }
-.links a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; border-radius: 99px; background: var(--primary-mid); transition: width 0.3s var(--ease); }
-.links a:hover, .links a.active { color: var(--primary); }
-.links a:hover::after, .links a.active::after { width: 100%; }
-
-/* BUTTONS */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 11px 20px; background: linear-gradient(135deg, var(--accent), #b45309); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(217,119,6,0.22); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), filter 0.3s; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(217,119,6,0.34); filter: brightness(1.05); }
-.btn-primary { background: linear-gradient(135deg, var(--primary-mid), var(--primary)); box-shadow: 0 8px 20px rgba(6,78,59,0.22); }
-.btn-sm { padding: 7px 14px; font-size: 12.5px; }
-.btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); box-shadow: none; }
-.btn-outline:hover { background: var(--primary); color: #fff; }
-.btn-glass { background: rgba(255,255,255,0.14); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.28); box-shadow: none; }
-.btn-glass:hover { background: rgba(255,255,255,0.24); }
-.menu { display: none; background: none; border: 0; color: var(--primary); font-size: 26px; cursor: pointer; }
-
-/* HERO */
-.hero { position: relative; color: #fff; overflow: hidden; background: #042f2e; }
-.hero-bg { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(4,47,46,0.94) 0%, rgba(6,78,59,0.85) 55%, rgba(6,78,59,0.52) 100%), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; animation: kenburns 22s ease-in-out infinite alternate; z-index: 0; }
-@keyframes kenburns { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
-.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center; padding: 68px 0 92px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 99px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #fde68a; }
-.dot-live { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: pulse 2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.7); } 70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
-.hero h1 { font: 800 clamp(34px, 4.8vw, 58px)/1.08 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; margin: 16px 0; }
-.hero h1 em { color: #fbbf24; font-style: normal; }
-.hero p { color: #d1fae5; max-width: 540px; font-size: 15.5px; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-.hero-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.22); border-radius: 24px; padding: 16px; box-shadow: 0 28px 70px rgba(0,0,0,0.3); transition: transform 0.5s var(--ease); }
-.hero-card:hover { transform: translateY(-6px); }
-.hero-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; display: block; }
-.hero-card-meta { display: flex; justify-content: space-between; align-items: center; padding: 14px 6px 4px; font-size: 13px; color: #ecfdf5; }
-
-/* STATS BAR */
-.stats { position: relative; margin-top: -40px; z-index: 10; }
-.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-md); border: 1px solid var(--line); padding: 22px 12px; }
-.stat { text-align: center; border-right: 1px solid var(--line); padding: 4px 14px; }
-.stat:last-child { border: 0; }
-.stat b { font: 800 30px 'Plus Jakarta Sans', sans-serif; color: var(--primary); display: block; }
-.stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
-
-/* DIRECTORY 10 RUANG NAVIGASI */
-.dir-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 24px; }
-.dir-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: all 0.3s var(--ease); }
-.dir-item:hover { transform: translateY(-4px); border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
-.dir-num { width: 32px; height: 32px; border-radius: 10px; background: #ecfdf5; color: var(--primary); font: 800 13px 'Plus Jakarta Sans', sans-serif; display: grid; place-items: center; flex-shrink: 0; }
-.dir-item:hover .dir-num { background: var(--primary); color: #fff; }
-.dir-item span { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-
-/* SECTIONS */
-.section { padding: 78px 0; border-bottom: 1px solid rgba(226,232,240,0.6); }
-.section.white { background: var(--surface); }
-.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
-.kicker { color: var(--accent); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; display: block; }
-.section h2 { font: 800 clamp(26px, 3.5vw, 36px)/1.18 'Plus Jakarta Sans', sans-serif; color: var(--primary); margin: 6px 0 0; letter-spacing: -0.02em; }
-.section-head p { max-width: 480px; color: var(--muted); font-size: 14.5px; margin: 0; }
-
-/* REVEAL ANIMATION */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* TABS & SUB-RUANG */
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.tab-btn { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.25s; }
-.tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-/* CARDS & SLOTS */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-.section.white .box { background: var(--bg); }
-.box:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.box h3 { font: 700 18px/1.3 'Plus Jakarta Sans', sans-serif; color: var(--primary); margin: 0 0 10px; }
-.box p, .box li { font-size: 14px; color: var(--muted); }
-.badge-slot { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-mid); background: #ecfdf5; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
-.badge-amber { color: #b45309; background: var(--accent-soft); }
-
-/* ADMIN MODE HIGHLIGHT */
-body.admin-mode [data-editable] {
-  outline: 2px dashed #d97706;
-  outline-offset: 4px;
-  border-radius: 8px;
-  position: relative;
-  background: rgba(254, 243, 199, 0.25);
+/* HEADER BIRU TUA ALA PORTAL DESA KRANDEGAN */
+.top-header {
+  background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, #163d6e 100%);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(9, 26, 48, 0.25);
 }
-.admin-bar {
-  display: none;
-  background: #fef3c7;
-  border-bottom: 2px solid #f59e0b;
-  padding: 10px 0;
-  font-size: 13px;
-  color: #78350f;
+.header-top {
+  max-width: 1280px;
+  margin: auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
+.brand-wrap { display: flex; align-items: center; gap: 12px; }
+.emblem {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04);
+  color: var(--navy-dark); font-weight: 900; font-size: 20px;
+  display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0;
+}
+.brand-title b { display: block; font-size: 16px; letter-spacing: 0.03em; font-weight: 800; }
+.brand-title small { display: block; font-size: 12px; color: #cbd5e1; }
+
+.header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.search-box {
+  display: flex; align-items: center; background: #fff; color: var(--ink);
+  border-radius: 6px; padding: 4px 10px; width: 220px;
+}
+.search-box input { border: 0; outline: 0; width: 100%; font-size: 13px; background: transparent; }
+.clock-box { text-align: right; font-size: 11.5px; line-height: 1.25; color: #fde68a; font-weight: 600; min-width: 135px; }
+
+.nav-bar { background: #0c356a; border-top: 1px solid rgba(255,255,255,0.12); }
+.nav-inner {
+  max-width: 1280px; margin: auto; padding: 0 18px;
+  display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-inner a {
+  color: #e2e8f0; font-size: 12.5px; font-weight: 600; padding: 9px 11px;
+  white-space: nowrap; border-bottom: 3px solid transparent; transition: 0.2s;
+}
+.nav-inner a:hover, .nav-inner a.active { color: #fff; border-bottom-color: var(--amber); background: rgba(255,255,255,0.06); }
+
+/* ADMIN BAR */
+.admin-bar { display: none; background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 9px 18px; font-size: 12.5px; color: #78350f; }
 body.admin-mode .admin-bar { display: block; }
-.admin-edit-btn { display: none; margin-top: 10px; }
-body.admin-mode .admin-edit-btn { display: inline-flex; }
+body.admin-mode [data-editable] { outline: 2px dashed #d97706; outline-offset: 2px; background: rgba(254, 243, 199, 0.35); border-radius: 4px; }
 
-/* TABLES & LISTS */
-.clean-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.clean-table th, .clean-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); }
-.clean-table th { color: var(--primary); font-weight: 700; background: rgba(6,78,59,0.04); }
-.clean-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.clean-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
-.clean-list li:last-child { border: 0; padding-bottom: 0; }
+/* SLIDESHOW BERITA / ARTIKEL PALING ATAS */
+.hero-slider { position: relative; width: 100%; height: 500px; overflow: hidden; background: #091a30; }
+.slides-track { display: flex; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.slide {
+  min-width: 100%; height: 100%; position: relative;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.68); }
+.slide-overlay {
+  position: relative; z-index: 2; max-width: 960px; width: 100%;
+  padding: 0 24px 66px; text-align: center; color: #fff;
+}
+.slide-tag {
+  display: inline-block; background: #dc2626; color: #fff; font-weight: 800;
+  font-size: 11.5px; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 4px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.slide h1 {
+  margin: 0 0 8px; font-size: clamp(24px, 3.8vw, 42px); font-weight: 900;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.65); line-height: 1.15;
+}
+.slide p { margin: 0 auto 14px; max-width: 720px; font-size: 15px; color: #f1f5f9; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.slide-btn { display: inline-block; background: var(--amber); color: var(--navy-dark); font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 6px; }
+.slider-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+  width: 42px; height: 42px; border-radius: 50%; border: 0;
+  background: rgba(9, 26, 48, 0.65); color: #fff; font-size: 20px; cursor: pointer;
+}
+.slider-arrow.prev { left: 16px; }
+.slider-arrow.next { right: 16px; }
+.slider-dots {
+  position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+  z-index: 5; display: flex; gap: 8px;
+}
+.slider-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0; }
+.slider-dots button.active { width: 26px; border-radius: 99px; background: var(--amber); }
 
-/* STATISTIC BARS (AGREGAT TANPA DATA PRIBADI) */
-.bar-group { display: grid; gap: 14px; }
-.bar-item label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
-.bar-track { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary-mid), var(--primary-light)); border-radius: 99px; transition: width 1s var(--ease); }
+/* SEKILAS INFO TICKER BAWAH SLIDESHOW */
+.sekilas-bar { background: var(--navy-dark); color: #fff; display: flex; align-items: stretch; font-size: 13px; border-top: 2px solid var(--amber); }
+.sekilas-label { background: var(--blue); color: #fff; font-weight: 800; padding: 9px 18px; white-space: nowrap; display: flex; align-items: center; }
+.sekilas-marquee { flex: 1; overflow: hidden; display: flex; align-items: center; padding: 0 14px; }
+.sekilas-text { white-space: nowrap; padding-left: 100%; animation: ticker 28s linear infinite; }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-/* GALLERY ITEMS */
-.gal-card { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
-.gal-card img { width: 100%; height: 190px; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
-.gal-card:hover img { transform: scale(1.06); }
-.gal-cap { padding: 14px 16px; }
-.gal-cap b { display: block; font-size: 14.5px; color: var(--ink); }
-.gal-cap small { color: var(--muted); font-size: 12.5px; }
+/* CONTAINER UTAMA */
+.container { max-width: 1280px; margin: auto; padding: 28px 18px; }
+.section-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.section-title {
+  margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--line);
+  font-size: 21px; font-weight: 800; color: var(--navy);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.section-title span.tag-num { background: var(--navy); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 99px; margin-right: 8px; }
 
-/* FORMS */
-.form-card { background: linear-gradient(145deg, var(--primary), #042f2e); color: #fff; border-radius: 22px; padding: 28px; }
-.form-card h3 { color: #fff; margin: 0 0 6px; font: 700 21px 'Plus Jakarta Sans', sans-serif; }
-.form-card p { color: #d1fae5; font-size: 13.5px; margin: 0 0 18px; }
-.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.fgrid input, .fgrid select, .fgrid textarea { width: 100%; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); color: #fff; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; outline: none; }
-.fgrid input::placeholder, .fgrid textarea::placeholder { color: #a7f3d0; }
-.fgrid select option { color: var(--ink); }
-.fgrid textarea { grid-column: 1 / -1; min-height: 84px; resize: vertical; }
+/* GRID ICON PORTAL (ALA KRANDEGAN) */
+.portal-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px;
+}
+.portal-tile {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 8px; text-align: center; transition: 0.2s; display: flex;
+  flex-direction: column; align-items: center; gap: 8px;
+}
+.portal-tile:hover { transform: translateY(-4px); border-color: var(--blue); box-shadow: 0 10px 20px rgba(11,94,215,0.12); }
+.portal-icon {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--blue-light);
+  color: var(--navy); font-size: 24px; display: grid; place-items: center;
+}
+.portal-tile b { font-size: 12px; color: var(--ink); line-height: 1.25; }
 
-/* FOOTER */
-.footer { background: #042f2e; color: #fff; padding: 56px 0 24px; }
-.footgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
-.footer p, .footer a { font-size: 13.5px; color: #a7f3d0; }
-.footer h4 { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #fbbf24; margin-bottom: 12px; }
-.copyright { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 36px; padding-top: 18px; font-size: 13px; color: #6ee7b7; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+/* GRID ARTIKEL & BERITA */
+.news-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.news-card {
+  display: grid; grid-template-columns: 190px 1fr; gap: 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  overflow: hidden; transition: 0.2s;
+}
+.news-card:hover { box-shadow: var(--shadow); border-color: #93c5fd; }
+.news-card img { width: 100%; height: 100%; min-height: 140px; object-fit: cover; display: block; }
+.news-body { padding: 12px 14px 12px 0; display: flex; flex-direction: column; justify-content: space-between; }
+.news-date { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.news-card h3 { margin: 4px 0 6px; font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+.news-card p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.news-meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 12px; }
 
-/* DIALOG MODAL */
-dialog { border: 0; border-radius: 22px; width: min(540px, 92vw); padding: 26px; box-shadow: var(--shadow-lg); }
-dialog::backdrop { background: rgba(4,47,46,0.65); backdrop-filter: blur(6px); }
-dialog input, dialog select, dialog textarea { display: block; width: 100%; padding: 10px 13px; margin: 6px 0 14px; border: 1px solid var(--line); border-radius: 10px; }
+/* PAGINATION */
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
+.pagination button { border: 1px solid var(--line); background: #fff; padding: 6px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.pagination button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-/* FLOATING & TOAST */
-.btt { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: #fff; border: 0; font-size: 18px; cursor: pointer; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transform: translateY(14px); transition: all 0.3s var(--ease); z-index: 40; }
-.btt.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 24px); background: #042f2e; color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transition: 0.3s var(--ease); z-index: 60; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* APARATUR DESA / PADUKUHAN (ALA KRANDEGAN) */
+.aparatur-layout { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
+.kades-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 14px; text-align: center; }
+.kades-box img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+.staf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.staf-card { text-align: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.staf-card img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.staf-card b { display: block; margin-top: 8px; font-size: 13.5px; color: var(--navy); }
+.staf-card small { color: var(--muted); font-size: 12px; }
+
+/* STATISTIK LINGKARAN (ALA KRANDEGAN) */
+.stat-banner {
+  background: linear-gradient(90deg, rgba(9,26,48,0.88), rgba(15,41,74,0.88)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80') center/cover;
+  color: #fff; border-radius: 10px; padding: 34px 24px; margin-bottom: 24px;
+}
+.ring-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 18px; }
+.ring { width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.ring::before { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: rgba(9,26,48,0.92); }
+.ring-content { position: relative; z-index: 2; text-align: center; }
+.ring-content b { display: block; font-size: 24px; font-weight: 900; }
+.ring-content span { font-size: 12px; color: #cbd5e1; }
+
+/* GALERI STRIP & 3 KOLOM BAWAH (ALA KRANDEGAN) */
+.galeri-strip {
+  background: linear-gradient(90deg, #0b5ed7, #0284c7); border-radius: 10px; padding: 18px;
+  display: grid; grid-template-columns: 180px repeat(4, 1fr); gap: 12px; align-items: center; color: #fff;
+}
+.galeri-strip img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; cursor: pointer; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mini-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.mini-list li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+
+/* LAYANAN MANDIRI & APBD BANNER */
+.banner-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.info-banner {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+
+/* GRID UMUM UNTUK 10 RUANG */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.box { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.box h4 { margin: 0 0 8px; color: var(--navy); font-size: 15px; }
+.box p, .box li { font-size: 13px; color: var(--muted); }
+.btn { background: var(--blue); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-amber { background: var(--amber); color: var(--navy-dark); }
+.btn-sm { padding: 5px 10px; font-size: 11.5px; }
+
+/* FOOTER & JAM KERJA (ALA KRANDEGAN) */
+.footer { background: var(--navy-dark); color: #cbd5e1; padding: 28px 18px 18px; margin-top: 32px; }
+.footer-inner { max-width: 1280px; margin: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.jam-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.jam-tbl td { border: 1px solid rgba(255,255,255,0.16); padding: 6px 10px; }
+
+/* FLOATING RIGHT WIDGET (ALA KRANDEGAN) */
+.float-dock {
+  position: fixed; right: 0; top: 52%; transform: translateY(-50%); z-index: 90;
+  background: #fff; border: 1px solid var(--line); border-right: 0; border-radius: 10px 0 0 10px;
+  box-shadow: -4px 6px 20px rgba(0,0,0,0.14); display: flex; flex-direction: column; padding: 6px; gap: 6px;
+}
+.float-dock a, .float-dock button {
+  width: 38px; height: 38px; border-radius: 8px; border: 0; background: #f1f5f9;
+  color: var(--navy); font-size: 17px; display: grid; place-items: center; cursor: pointer;
+}
+.float-dock a:hover, .float-dock button:hover { background: var(--blue); color: #fff; }
+
+/* MODAL */
+dialog { border: 0; border-radius: 12px; width: min(520px, 92vw); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; margin: 6px 0 12px; }
 
 @media (max-width: 1040px) {
-  .links { display: none; position: absolute; top: 74px; left: 0; right: 0; background: #fff; padding: 20px; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
-  .links.open { display: flex; }
-  .menu { display: block; }
-  .hero-grid, .grid-2, .footgrid { grid-template-columns: 1fr; }
-  .dir-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .statgrid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .stat:nth-child(2) { border: 0; }
+  .portal-grid { grid-template-columns: repeat(4, 1fr); }
+  .aparatur-layout, .news-grid, .banner-split, .three-col, .footer-inner { grid-template-columns: 1fr; }
+  .staf-grid, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .galeri-strip { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .grid-3, .grid-4, .dir-grid, .fgrid { grid-template-columns: 1fr; }
+  .portal-grid, .grid-2, .grid-3, .grid-4, .staf-grid { grid-template-columns: 1fr; }
+  .news-card { grid-template-columns: 1fr; }
+  .news-body { padding: 12px; }
+  .hero-slider { height: 380px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ADMIN MODE BANNER -->
-<div class="admin-bar" id="adminBar">
-  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><strong>🛠️ Mode Pengisian Konten Admin Aktif:</strong> Klik pada teks bertanda garis putus-putus atau tombol <em>"+ Tambah / Edit Data"</em> untuk langsung mengisi data Padukuhan Panggang (tersimpan otomatis di browser / dapat diekspor ke JSON).</div>
+<!-- ADMIN BAR -->
+<div class="admin-bar">
+  <div style="max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><strong>🛠️ Mode Admin Aktif:</strong> Klik teks bertanda garis putus-putus untuk langsung mengisi data Padukuhan Panggang.</div>
     <div style="display:flex;gap:8px">
-      <button class="btn btn-primary btn-sm" onclick="exportAdminData()">Unduh Backup Data (JSON)</button>
-      <button class="btn btn-sm" onclick="resetAdminData()">Reset Default</button>
+      <button class="btn btn-sm" onclick="exportJSON()">Unduh JSON</button>
+      <button class="btn btn-amber btn-sm" onclick="resetJSON()">Reset</button>
     </div>
   </div>
 </div>
 
-<!-- TOP TICKER -->
-<div class="topline">
-  <div class="wrap">
-    <span class="ticker-badge">Pengumuman</span>
-    <div class="ticker-wrap">
-      <div class="ticker-text" data-editable="ticker_text">
-        Selamat datang di Portal Resmi Padukuhan Panggang, Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo • Pelayanan Surat Pengantar &amp; Administrasi Warga kini tersedia daring • Jadwal Kerja Bakti &amp; Posyandu rutin setiap bulan.
+<!-- HEADER BIRU TUA ALA KRANDEGAN -->
+<header class="top-header">
+  <div class="header-top">
+    <div class="brand-wrap">
+      <div class="emblem">P</div>
+      <div class="brand-title">
+        <b>PADUKUHAN PANGGANG</b>
+        <small>Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo</small>
       </div>
     </div>
-    <span style="white-space:nowrap;color:#a7f3d0;font-weight:600" id="liveClock"></span>
-  </div>
-</div>
-
-<!-- NAVBAR -->
-<header class="nav" id="navbar">
-  <div class="wrap navin">
-    <a href="#" class="brand">
-      <div class="brandmark">P</div>
-      <div>
-        PANGGANG DIGITAL
-        <small>Bumirejo · Lendah · Kulon Progo</small>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="cariInput" placeholder="Cari Artikel / Ruang..." oninput="filterBerita()">
+        <span>🔍</span>
       </div>
-    </a>
-    <nav class="links" id="navLinks">
-      <a href="#profil">1. Profil</a>
-      <a href="#pemerintahan">2. Lembaga</a>
-      <a href="#layanan">3. Layanan</a>
-      <a href="#umkm">4. UMKM</a>
-      <a href="#budaya">5. Budaya</a>
-      <a href="#fasilitas">6. Fasilitas</a>
-      <a href="#berita">7. Berita</a>
-      <a href="#statistik">8. Statistik</a>
-      <a href="#galeri">9. Galeri</a>
-      <a href="#perantau">10. Perantau</a>
-    </nav>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="btn btn-outline btn-sm" id="toggleAdminBtn" onclick="toggleAdminMode()">Mode Admin</button>
-      <button class="menu" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">☰</button>
+      <button class="btn btn-amber btn-sm" id="adminBtn" onclick="toggleAdmin()">Mode Admin</button>
+      <div class="clock-box" id="jamHeader">Kamis, 31 Des 2026<br>14:55:00 WIB</div>
     </div>
   </div>
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <a href="#top" class="active">🏠 Beranda</a>
+      <a href="#profil">Profil</a>
+      <a href="#statistik">Statistik</a>
+      <a href="#umkm">Ekonomi &amp; UMKM</a>
+      <a href="#berita">Artikel &amp; Berita</a>
+      <a href="#pemerintahan">Lembaga</a>
+      <a href="#budaya">Budaya &amp; Sejarah</a>
+      <a href="#fasilitas">Fasilitas &amp; Peta</a>
+      <a href="#layanan">Layanan Mandiri</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#perantau">Warga &amp; Perantau</a>
+    </div>
+  </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="wrap hero-grid">
-    <div class="reveal visible">
-      <span class="eyebrow"><span class="dot-live"></span> Portal Informasi &amp; Pelayanan Terpadu</span>
-      <h1>Padukuhan <em>Panggang</em> Digital &amp; Mandiri</h1>
-      <p data-editable="hero_desc">Ruang informasi lengkap Padukuhan Panggang, Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo — meliputi profil wilayah, kelembagaan, layanan administrasi, katalog UMKM, budaya lokal, fasilitas umum, statistik kependudukan, hingga jejaring warga perantau.</p>
-      <div class="hero-actions">
-        <a href="#layanan" class="btn">Ajukan Layanan Surat</a>
-        <a href="#direktori-ruang" class="btn btn-glass">Jelajahi 10 Ruang Informasi</a>
+<!-- 1. SLIDESHOW BERITA / ARTIKEL PALING ATAS -->
+<section class="hero-slider" id="top">
+  <div class="slides-track" id="slidesTrack">
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1600&q=80" alt="Slide 1">
+      <div class="slide-overlay">
+        <span class="slide-tag">Berita Utama · Slideshow 1/3</span>
+        <h1 data-editable="slide_1_title">Pelayanan Administrasi &amp; Transparansi Padukuhan Panggang</h1>
+        <p data-editable="slide_1_desc">Akses informasi profil wilayah, kelembagaan, surat pengantar, dan pengaduan warga Kalurahan Bumirejo secara terpadu.</p>
+        <a href="#layanan" class="slide-btn">Buka Layanan Mandiri →</a>
       </div>
     </div>
-    <div class="hero-card reveal visible">
-      <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80" alt="Wilayah Padukuhan Panggang">
-      <div class="hero-card-meta">
-        <div>
-          <strong style="display:block;font-size:15px">Padukuhan Panggang</strong>
-          <span style="color:#a7f3d0">Kalurahan Bumirejo, Kapanewon Lendah</span>
-        </div>
-        <span class="ticker-badge" style="background:#10b981">10 Ruang Siap Isi</span>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80" alt="Slide 2">
+      <div class="slide-overlay">
+        <span class="slide-tag">Potensi Lokal · Slideshow 2/3</span>
+        <h1 data-editable="slide_2_title">Panen Raya &amp; Penguatan UMKM Warga Panggang</h1>
+        <p data-editable="slide_2_desc">Direktori produk unggulan, warung lokal, jasa pertukangan, dan katering warga siap dipromosikan langsung.</p>
+        <a href="#umkm" class="slide-btn">Lihat Direktori UMKM →</a>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80" alt="Slide 3">
+      <div class="slide-overlay">
+        <span class="slide-tag">Agenda Warga · Slideshow 3/3</span>
+        <h1 data-editable="slide_3_title">Musyawarah RT/RW, Kerja Bakti &amp; Jejaring Perantau</h1>
+        <p data-editable="slide_3_desc">Satukan langkah warga di kampung halaman dan perantauan untuk pembangunan Padukuhan Panggang.</p>
+        <a href="#perantau" class="slide-btn">Ruang Warga &amp; Perantau →</a>
       </div>
     </div>
   </div>
+  <button class="slider-arrow prev" onclick="moveSlide(-1)" aria-label="Slide sebelumnya">‹</button>
+  <button class="slider-arrow next" onclick="moveSlide(1)" aria-label="Slide berikutnya">›</button>
+  <div class="slider-dots" id="sliderDots"></div>
 </section>
 
-<!-- STATISTIK UTAMA -->
-<div class="stats">
-  <div class="wrap">
-    <div class="statgrid reveal">
-      <div class="stat"><b data-target="1240" data-editable="stat_penduduk">1240</b><span>Jumlah Penduduk (Jiwa)</span></div>
-      <div class="stat"><b data-target="385" data-editable="stat_kk">385</b><span>Kepala Keluarga (KK)</span></div>
-      <div class="stat"><b data-target="8" data-editable="stat_rt">8</b><span>Rukun Tetangga (RT)</span></div>
-      <div class="stat"><b data-target="4" data-editable="stat_rw">4</b><span>Rukun Warga (RW)</span></div>
+<!-- SEKILAS INFO TICKER -->
+<div class="sekilas-bar">
+  <div class="sekilas-label">Sekilas Info</div>
+  <div class="sekilas-marquee">
+    <div class="sekilas-text" data-editable="sekilas_info">
+      Selamat datang di Website Resmi Padukuhan Panggang, Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo • Klik "Mode Admin" di header untuk mengisi seluruh ruangan informasi • Jadwal Posyandu &amp; Kerja Bakti rutin setiap bulan.
     </div>
   </div>
 </div>
 
-<!-- NAVIGASI CEPAT 10 RUANG INFORMASI -->
-<section class="section" id="direktori-ruang" style="padding-bottom:48px">
-  <div class="wrap">
-    <div class="section-head reveal" style="margin-bottom:16px">
-      <div>
-        <span class="kicker">Arsitektur Portal</span>
-        <h2>10 Ruang Informasi Padukuhan Panggang</h2>
-      </div>
-      <p>Setiap kategori informasi memiliki ruangan khusus yang terstruktur dan siap diisi oleh Admin Padukuhan.</p>
+<main class="container">
+
+  <!-- GRID 16 IKON PORTAL (ALA KRANDEGAN) -->
+  <section class="section-card">
+    <div class="portal-grid">
+      <a href="#pemerintahan" class="portal-tile"><div class="portal-icon">🏛️</div><b>Pemerintah &amp; RT/RW</b></a>
+      <a href="#profil" class="portal-tile"><div class="portal-icon">👥</div><b>Struktur &amp; SOTK</b></a>
+      <a href="#layanan" class="portal-tile"><div class="portal-icon">📄</div><b>Layanan Mandiri</b></a>
+      <a href="#statistik" class="portal-tile"><div class="portal-icon">📊</div><b>Statistik Penduduk</b></a>
+      <a href="#statistik" class="portal-tile"><div class="portal-icon">🗺️</div><b>Populasi Wilayah</b></a>
+      <a href="#berita" class="portal-tile"><div class="portal-icon">🎯</div><b>Program &amp; SDGs</b></a>
+      <a href="#umkm" class="portal-tile"><div class="portal-icon">🛒</div><b>Lapak / UMKM</b></a>
+      <a href="#berita" class="portal-tile"><div class="portal-icon">🗂️</div><b>Arsip Artikel</b></a>
+      <a href="#fasilitas" class="portal-tile"><div class="portal-icon">📍</div><b>Peta Wilayah</b></a>
+      <a href="#galeri" class="portal-tile"><div class="portal-icon">📷</div><b>Galeri Foto</b></a>
+      <a href="#berita" class="portal-tile"><div class="portal-icon">🏗️</div><b>Pembangunan</b></a>
+      <a href="#budaya" class="portal-tile"><div class="portal-icon">🎭</div><b>Budaya &amp; Sejarah</b></a>
+      <a href="#layanan" class="portal-tile"><div class="portal-icon">📋</div><b>Syarat &amp; Bansos</b></a>
+      <a href="#pemerintahan" class="portal-tile"><div class="portal-icon">⚖️</div><b>Kelembagaan</b></a>
+      <a href="#layanan" class="portal-tile"><div class="portal-icon">📢</div><b>Pengaduan</b></a>
+      <a href="#perantau" class="portal-tile"><div class="portal-icon">🌏</div><b>Warga &amp; Perantau</b></a>
     </div>
-    <div class="dir-grid reveal">
-      <a href="#profil" class="dir-item"><div class="dir-num">01</div><span>Profil Padukuhan</span></a>
-      <a href="#pemerintahan" class="dir-item"><div class="dir-num">02</div><span>Pemerintahan &amp; Kelembagaan</span></a>
-      <a href="#layanan" class="dir-item"><div class="dir-num">03</div><span>Layanan Masyarakat</span></a>
-      <a href="#umkm" class="dir-item"><div class="dir-num">04</div><span>UMKM &amp; Ekonomi Lokal</span></a>
-      <a href="#budaya" class="dir-item"><div class="dir-num">05</div><span>Budaya, Tradisi &amp; Sejarah</span></a>
-      <a href="#fasilitas" class="dir-item"><div class="dir-num">06</div><span>Fasilitas Umum</span></a>
-      <a href="#berita" class="dir-item"><div class="dir-num">07</div><span>Berita &amp; Kegiatan</span></a>
-      <a href="#statistik" class="dir-item"><div class="dir-num">08</div><span>Data &amp; Statistik</span></a>
-      <a href="#galeri" class="dir-item"><div class="dir-num">09</div><span>Galeri &amp; Dokumentasi</span></a>
-      <a href="#perantau" class="dir-item"><div class="dir-num">10</div><span>Warga &amp; Perantau</span></a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================================================================== -->
-<!-- 1. RUANG PROFIL PADUKUHAN -->
-<!-- ===================================================================== -->
-<section class="section white" id="profil">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 01 · Identitas Wilayah</span>
-        <h2>Profil Padukuhan Panggang</h2>
+  <!-- 7. ARTIKEL & BERITA TERBARU (2 KOLOM ALA KRANDEGAN) -->
+  <section class="section-card" id="berita">
+    <h2 class="section-title">
+      <div><span class="tag-num">07</span>Artikel &amp; Berita Terbaru</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="setKatBerita('all')">Semua</button>
+        <button class="btn btn-sm" onclick="setKatBerita('Kerja Bakti')">Kerja Bakti</button>
+        <button class="btn btn-sm" onclick="setKatBerita('Pembangunan')">Pembangunan</button>
+        <button class="btn btn-sm" onclick="setKatBerita('Lomba')">Lomba &amp; Hari Besar</button>
       </div>
-      <p>Sejarah, makna nama, letak geografis, peta wilayah RT/RW, data jumlah RT/RW/KK, visi-misi, sambutan Dukuh, dan struktur perangkat.</p>
-    </div>
-
-    <div class="grid-2 reveal" style="margin-bottom:24px">
-      <div class="box">
-        <span class="badge-slot">Sejarah &amp; Makna Nama</span>
-        <h3>Sejarah, Asal-Usul &amp; Makna Nama Panggang</h3>
-        <p data-editable="profil_sejarah"><strong>Asal-Usul:</strong> [Admin: Isi narasi sejarah berdirinya Padukuhan Panggang, tokoh pembuka wilayah, serta perkembangan dari masa ke masa di Kalurahan Bumirejo].</p>
-        <p data-editable="profil_makna"><strong>Makna Nama "Panggang":</strong> [Admin: Isi filosofi dan makna historis di balik penamaan Padukuhan Panggang bagi masyarakat setempat].</p>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot badge-amber">Sambutan Dukuh &amp; Visi Misi</span>
-        <h3>Sambutan Dukuh Panggang</h3>
-        <p data-editable="profil_sambutan"><em>"Assalamu'alaikum Wr. Wb. Selamat datang di portal digital Padukuhan Panggang. Website ini hadir sebagai jembatan informasi dan pelayanan publik yang transparan bagi seluruh warga maupun perantau."</em> — <strong>[Nama Dukuh Panggang]</strong></p>
-        <p data-editable="profil_visimisi"><strong>Visi &amp; Misi:</strong> [Admin: Isi Visi &amp; Misi Padukuhan Panggang dalam mewujudkan masyarakat yang rukun, mandiri, berbudaya, dan maju].</p>
-      </div>
-    </div>
-
-    <div class="grid-3 reveal">
-      <div class="box">
-        <span class="badge-slot">Geografis &amp; Batas Wilayah</span>
-        <h3>Letak Geografis &amp; Batas</h3>
-        <ul class="clean-list" data-editable="profil_batas">
-          <li><span><strong>Utara</strong></span><span>[Batas Utara, misal: Padukuhan ...]</span></li>
-          <li><span><strong>Selatan</strong></span><span>[Batas Selatan, misal: Padukuhan ...]</span></li>
-          <li><span><strong>Timur</strong></span><span>[Batas Timur, misal: Padukuhan ...]</span></li>
-          <li><span><strong>Barat</strong></span><span>[Batas Barat, misal: Padukuhan ...]</span></li>
-          <li><span><strong>Luas &amp; Koordinat</strong></span><span>[± ... Ha / Koordinat]</span></li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Pembagian Administratif</span>
-        <h3>Data Jumlah RT, RW &amp; KK</h3>
-        <ul class="clean-list" data-editable="profil_rtrw">
-          <li><span><strong>Jumlah RW</strong></span><span>[04 RW (RW 01 – RW 04)]</span></li>
-          <li><span><strong>Jumlah RT</strong></span><span>[08 RT (RT 01 – RT 08)]</span></li>
-          <li><span><strong>Total Kepala Keluarga</strong></span><span>[385 KK]</span></li>
-          <li><span><strong>Peta Wilayah RT/RW</strong></span><span><a href="#fasilitas" style="color:var(--primary-mid);font-weight:700">Lihat Peta Interaktif →</a></span></li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Perangkat Padukuhan</span>
-        <h3>Struktur Organisasi Padukuhan</h3>
-        <ul class="clean-list" data-editable="profil_struktur">
-          <li><span><strong>Dukuh Panggang</strong></span><span>[Nama Dukuh]</span></li>
-          <li><span><strong>Sekretaris / Admin</strong></span><span>[Nama Petugas]</span></li>
-          <li><span><strong>Koordinator Pembangunan</strong></span><span>[Nama Koordinator]</span></li>
-          <li><span><strong>Koordinator Kemasyarakatan</strong></span><span>[Nama Koordinator]</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!-- 2. RUANG PEMERINTAHAN DAN KELEMBAGAAN -->
-<!-- ===================================================================== -->
-<section class="section" id="pemerintahan">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 02 · Sinergi Lembaga</span>
-        <h2>Pemerintahan dan Kelembagaan</h2>
-      </div>
-      <p>Pengurus padukuhan, Ketua RT/RW, PKK &amp; Dasawisma, Karang Taruna, Kelompok Tani, Takmir Masjid, serta program kerja kelembagaan.</p>
-    </div>
-
-    <div class="grid-3 reveal" style="margin-bottom:24px">
-      <div class="box">
-        <span class="badge-slot">Wilayah Rukun Warga &amp; Tetangga</span>
-        <h3>Daftar Ketua RW &amp; Ketua RT</h3>
-        <table class="clean-table" data-editable="lembaga_rtrw">
-          <thead><tr><th>Wilayah</th><th>Nama Ketua</th></tr></thead>
-          <tbody>
-            <tr><td>RW 01 / RT 01 – 02</td><td>[Nama Ketua RW 01 / RT]</td></tr>
-            <tr><td>RW 02 / RT 03 – 04</td><td>[Nama Ketua RW 02 / RT]</td></tr>
-            <tr><td>RW 03 / RT 05 – 06</td><td>[Nama Ketua RW 03 / RT]</td></tr>
-            <tr><td>RW 04 / RT 07 – 08</td><td>[Nama Ketua RW 04 / RT]</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Pemberdayaan &amp; Pemuda</span>
-        <h3>PKK, Dasawisma &amp; Karang Taruna</h3>
-        <ul class="clean-list" data-editable="lembaga_pkk_kt">
-          <li><span><strong>Ketua PKK Padukuhan</strong></span><span>[Nama Ketua PKK]</span></li>
-          <li><span><strong>Koordinator Dasawisma</strong></span><span>[Jumlah Kelompok &amp; Ketua]</span></li>
-          <li><span><strong>Ketua Karang Taruna</strong></span><span>[Nama Ketua Pemuda]</span></li>
-          <li><span><strong>Fokus Kegiatan</strong></span><span>[Posyandu, UMKM Ibu, Olahraga &amp; Kepemudaan]</span></li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Pertanian, Keagamaan &amp; Sosial</span>
-        <h3>Kelompok Tani, Takmir &amp; Sosial</h3>
-        <ul class="clean-list" data-editable="lembaga_tani_takmir">
-          <li><span><strong>Ketua Kelompok Tani</strong></span><span>[Nama Kelompok Tani &amp; Ketua]</span></li>
-          <li><span><strong>Takmir Masjid / Musala</strong></span><span>[Nama Ketua Takmir]</span></li>
-          <li><span><strong>Lembaga Sosial / Linmas</strong></span><span>[Nama Koordinator Sosial]</span></li>
-          <li><span><strong>Agenda Rutin</strong></span><span>[Pengajian, Pertemuan Tani, Ronda]</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="box reveal">
-      <span class="badge-slot badge-amber">Rencana Kerja</span>
-      <h3>Program Kerja &amp; Agenda Kelembagaan Padukuhan</h3>
-      <table class="clean-table" data-editable="lembaga_proker">
-        <thead><tr><th>Lembaga</th><th>Program Kerja Utama</th><th>Jadwal / Target</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Pemerintah Padukuhan</strong></td><td>[Pemutakhiran Data Kependudukan &amp; Pelayanan Surat Digital]</td><td>[Berkala / Bulanan]</td></tr>
-          <tr><td><strong>PKK &amp; Dasawisma</strong></td><td>[Posyandu Balita-Lansia, Kebun Gizi, &amp; Pelatihan Olahan Pangan]</td><td>[Setiap Tanggal 12]</td></tr>
-          <tr><td><strong>Karang Taruna</strong></td><td>[Turnamen Olahraga Pemuda, Peringatan HUT RI, &amp; Bakti Sosial]</td><td>[Triwulan &amp; Agustus]</td></tr>
-          <tr><td><strong>Kelompok Tani</strong></td><td>[Pengelolaan Irigasi, Distribusi Pupuk, &amp; Panen Raya Bersama]</td><td>[Sesuai Musim Tanam]</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!-- 3. RUANG LAYANAN MASYARAKAT -->
-<!-- ===================================================================== -->
-<section class="section white" id="layanan">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 03 · Pelayanan Publik</span>
-        <h2>Layanan Masyarakat Padukuhan</h2>
-      </div>
-      <p>Permohonan surat pengantar, syarat administrasi, pengantar domisili, keterangan usaha, info bansos, aspirasi warga, dan kontak Dukuh.</p>
-    </div>
-
-    <div class="grid-3 reveal" style="margin-bottom:24px">
-      <div class="box">
-        <span class="badge-slot">Administrasi Umum</span>
-        <h3>Permohonan Surat Pengantar</h3>
-        <p>Pengantar pembuatan KTP, KK, SKCK, akta kelahiran/kematian, dan keperluan administrasi ke Kalurahan Bumirejo.</p>
-        <p style="font-size:13px" data-editable="syarat_umum"><strong>Syarat:</strong> Fotokopi KTP &amp; KK pemohon, serta surat pengantar dari Ketua RT setempat.</p>
-        <button class="btn btn-primary btn-sm" onclick="openLayananModal('Surat Pengantar Umum')">Ajukan Surat Pengantar</button>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Kependudukan</span>
-        <h3>Pengantar Keterangan Domisili</h3>
-        <p>Penerbitan surat pengantar domisili tempat tinggal tetap maupun sementara bagi warga dan pendatang.</p>
-        <p style="font-size:13px" data-editable="syarat_domisili"><strong>Syarat:</strong> KTP asal, Kartu Keluarga, dan konfirmasi Ketua RT wilayah tinggal.</p>
-        <button class="btn btn-primary btn-sm" onclick="openLayananModal('Pengantar Keterangan Domisili')">Ajukan Pengantar Domisili</button>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Ekonomi &amp; Usaha</span>
-        <h3>Pengantar Keterangan Usaha (SKU)</h3>
-        <p>Surat pengantar legalitas usaha mikro/kecil warga Panggang untuk pengajuan permodalan atau izin usaha.</p>
-        <p style="font-size:13px" data-editable="syarat_usaha"><strong>Syarat:</strong> KTP, KK, jenis/lokasi usaha, dan foto tempat usaha.</p>
-        <button class="btn btn-primary btn-sm" onclick="openLayananModal('Pengantar Keterangan Usaha')">Ajukan Keterangan Usaha</button>
-      </div>
-    </div>
-
-    <div class="grid-2 reveal">
-      <div class="box">
-        <span class="badge-slot badge-amber">Transparansi &amp; Kontak</span>
-        <h3>Informasi Bantuan Sosial &amp; Kontak Dukuh</h3>
-        <p data-editable="layanan_bansos"><strong>Info Bantuan Sosial (PKH, BPNT, BLT):</strong> [Admin: Isi jadwal penyaluran bantuan sosial terbaru, persyaratan pembaruan DTKS, serta prosedur sanggah/usulan warga kurang mampu].</p>
-        <div style="background:#ecfdf5;padding:16px;border-radius:14px;margin-top:14px" data-editable="layanan_kontak_dukuh">
-          <strong style="color:var(--primary);display:block;margin-bottom:6px">📞 Kontak Resmi Pelayanan Dukuh Panggang:</strong>
-          <div style="font-size:14px;color:var(--ink)">Nama Dukuh: <strong>[Nama Dukuh]</strong></div>
-          <div style="font-size:14px;color:var(--ink)">WhatsApp Pelayanan: <strong>[0812-XXXX-XXXX]</strong></div>
-          <div style="font-size:13.5px;color:var(--muted)">Jam Layanan Balai: Senin – Sabtu (08.00 – 15.00 WIB)</div>
+    </h2>
+    <div class="news-grid" id="newsGrid">
+      <article class="news-card" data-kat="Kerja Bakti">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" alt="Berita 1">
+        <div class="news-body">
+          <div>
+            <div class="news-date">📅 31 Desember 2026 · Kerja Bakti</div>
+            <h3 data-editable="b1_title">[Judul Kabar / Kerja Bakti Terbaru Panggang]</h3>
+            <p data-editable="b1_desc">[Admin: Isi kabar terbaru padukuhan, agenda kerja bakti, atau pengumuman penting warga].</p>
+          </div>
+          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
         </div>
-      </div>
-
-      <div class="form-card">
-        <h3>Pengaduan dan Aspirasi Warga</h3>
-        <p>Sampaikan laporan fasilitas rusak, usulan pembangunan, atau keluhan pelayanan secara langsung kepada pengurus padukuhan.</p>
-        <form class="fgrid" onsubmit="handleFormSubmit(event, 'Pengaduan & Aspirasi')">
-          <input type="text" placeholder="Nama Warga" required>
-          <input type="text" placeholder="RT / RW (Contoh: RT 02 / RW 01)" required>
-          <select required>
-            <option value="">Kategori Aspirasi / Aduan</option>
-            <option>Infrastruktur &amp; Jalan Lingkungan</option>
-            <option>Lampu Penerangan Jalan</option>
-            <option>Administrasi &amp; Bantuan Sosial</option>
-            <option>Keamanan &amp; Kebersihan</option>
-          </select>
-          <input type="tel" placeholder="Nomor WhatsApp Aktif" required>
-          <textarea placeholder="Tuliskan detail lokasi dan isi pengaduan/aspirasi..." required></textarea>
-          <button type="submit" class="btn">Kirim Pengaduan</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!-- 4. RUANG UMKM DAN EKONOMI LOKAL -->
-<!-- ===================================================================== -->
-<section class="section" id="umkm">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 04 · Kemandirian Ekonomi</span>
-        <h2>UMKM dan Ekonomi Lokal</h2>
-      </div>
-      <p>Direktori UMKM warga, produk unggulan, warung/toko lokal, jasa pertukangan &amp; katering, katalog harga, serta kontak WhatsApp pemilik.</p>
-    </div>
-
-    <div class="tabs reveal" id="umkmTabs">
-      <button class="tab-btn active" data-filter="all">Semua Usaha</button>
-      <button class="tab-btn" data-filter="unggulan">Produk Unggulan</button>
-      <button class="tab-btn" data-filter="warung">Warung &amp; Toko</button>
-      <button class="tab-btn" data-filter="jasa">Jasa Pertukangan &amp; Katering</button>
-    </div>
-
-    <div class="grid-3 reveal" id="umkmGrid">
-      <div class="box" data-cat="unggulan" data-editable="umkm_1">
-        <span class="badge-slot">Produk Unggulan</span>
-        <h3>[Nama Usaha / Produk Unggulan 1]</h3>
-        <p>[Deskripsi singkat produk olahan pangan, kerajinan, atau hasil pertanian khas warga Panggang].</p>
-        <p><strong>Harga Katalog:</strong> Rp [15.000] / kemasan<br><strong>Pemilik:</strong> [Nama Pemilik · RT 01]</p>
-        <a href="https://wa.me/6281200000000" target="_blank" class="btn btn-primary btn-sm">💬 Hubungi WhatsApp</a>
-      </div>
-
-      <div class="box" data-cat="warung" data-editable="umkm_2">
-        <span class="badge-slot badge-amber">Warung &amp; Toko Lokal</span>
-        <h3>[Nama Warung Sembako / Kuliner]</h3>
-        <p>[Menyediakan kebutuhan pokok harian, sayur segar, gas LPG, pulsa, serta jajanan pasar warga].</p>
-        <p><strong>Kisaran Harga:</strong> Rp [2.000 – 50.000]<br><strong>Pemilik:</strong> [Nama Pemilik · RT 03]</p>
-        <a href="https://wa.me/6281200000000" target="_blank" class="btn btn-primary btn-sm">💬 Hubungi WhatsApp</a>
-      </div>
-
-      <div class="box" data-cat="jasa" data-editable="umkm_3">
-        <span class="badge-slot">Jasa &amp; Katering</span>
-        <h3>[Jasa Katering / Pertukangan / Bengkel]</h3>
-        <p>[Melayani pesanan nasi box kenduri/rapat, jasa tukang bangunan, las listrik, atau servis kendaraan].</p>
-        <p><strong>Tarif / Paket:</strong> Mulai Rp [20.000]<br><strong>Pemilik:</strong> [Nama Penyedia Jasa · RT 05]</p>
-        <a href="https://wa.me/6281200000000" target="_blank" class="btn btn-primary btn-sm">💬 Hubungi WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="box reveal" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
-      <div>
-        <strong style="color:var(--primary);font-size:16px">📣 Promosi Produk Lokal Warga Panggang</strong>
-        <p style="margin:4px 0 0">Warga yang memiliki usaha/jasa dapat mendaftarkan katalog dan nomor WhatsApp secara gratis untuk ditampilkan di halaman ini.</p>
-      </div>
-      <button class="btn" onclick="openLayananModal('Pendaftaran Katalog UMKM Warga')">Daftarkan Usaha Warga</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!-- 5. RUANG BUDAYA, TRADISI, DAN SEJARAH -->
-<!-- ===================================================================== -->
-<section class="section white" id="budaya">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 05 · Warisan Leluhur</span>
-        <h2>Budaya, Tradisi, dan Sejarah</h2>
-      </div>
-      <p>Sejarah tokoh lokal, tradisi &amp; adat masyarakat, kesenian lokal, kegiatan keagamaan, cerita rakyat, dokumentasi sejarah, dan kalender budaya.</p>
-    </div>
-
-    <div class="grid-3 reveal" style="margin-bottom:24px">
-      <div class="box">
-        <span class="badge-slot">Tokoh &amp; Cerita Rakyat</span>
-        <h3>Sejarah Tokoh Lokal &amp; Cerita Rakyat</h3>
-        <p data-editable="budaya_tokoh"><strong>Tokoh Lokal:</strong> [Admin: Isi biografi singkat sesepuh, cikal bakal, atau tokoh panutan Padukuhan Panggang].</p>
-        <p data-editable="budaya_cerita"><strong>Cerita Rakyat:</strong> [Admin: Isi kisah tutur/legenda petilasan atau tempat bersejarah di wilayah Panggang].</p>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Adat &amp; Kesenian</span>
-        <h3>Tradisi Adat &amp; Kesenian Lokal</h3>
-        <p data-editable="budaya_tradisi"><strong>Tradisi &amp; Adat:</strong> [Merti Dusun / Rasulan, Kenduri, Nyadran, Gotong Royong Sambatan bangun rumah].</p>
-        <p data-editable="budaya_kesenian"><strong>Kesenian Lokal:</strong> [Karawitan, Jathilan, Hadroh/Sholawatan, atau kelompok seni warga Panggang].</p>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot badge-amber">Keagamaan &amp; Arsip</span>
-        <h3>Kegiatan Keagamaan &amp; Arsip Sejarah</h3>
-        <p data-editable="budaya_agama"><strong>Kegiatan Keagamaan:</strong> [Pengajian rutin malam Jumat, TPA anak-anak, peringatan Maulid Nabi &amp; Isra Mi'raj].</p>
-        <p data-editable="budaya_arsip"><strong>Dokumentasi Sejarah:</strong> [Catatan peristiwa penting dan arsip foto kuno Padukuhan Panggang].</p>
-      </div>
-    </div>
-
-    <div class="box reveal">
-      <span class="badge-slot">Agenda Tahunan</span>
-      <h3>Kalender Kegiatan Budaya &amp; Keagamaan Panggang</h3>
-      <table class="clean-table" data-editable="budaya_kalender">
-        <thead><tr><th>Bulan / Penanggalan Jawa</th><th>Nama Kegiatan Budaya / Adat</th><th>Lokasi Pelaksanaan</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Bulan Ruwah (Sya'ban)</strong></td><td>[Tradisi Nyadran &amp; Doa Bersama Leluhur]</td><td>[Makam &amp; Balai Padukuhan]</td></tr>
-          <tr><td><strong>Bulan Sapar / Besar</strong></td><td>[Merti Dusun / Rasulan &amp; Pentas Kesenian]</td><td>[Lapangan / Balai Panggang]</td></tr>
-          <tr><td><strong>Rutin Mingguan / Bulanan</strong></td><td>[Latihan Karawitan / Hadroh &amp; Pengajian Warga]</td><td>[Masjid &amp; Rumah Warga]</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!-- 6. RUANG FASILITAS UMUM -->
-<!-- ===================================================================== -->
-<section class="section" id="fasilitas">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 06 · Sarana &amp; Prasarana</span>
-        <h2>Fasilitas Umum Padukuhan</h2>
-      </div>
-      <p>Masjid &amp; musala, posyandu, balai warga, lapangan olahraga, sekolah/pendidikan, pos ronda, faskes terdekat, dan peta lokasi fasilitas.</p>
-    </div>
-
-    <div class="grid-4 reveal" style="margin-bottom:24px" data-editable="fasilitas_daftar">
-      <div class="box">
-        <span class="badge-slot">Ibadah</span>
-        <h3>Masjid &amp; Musala</h3>
-        <p><strong>Masjid [Nama Masjid]</strong> (RT 02) &amp; <strong>Musala [Nama Musala]</strong> (RT 06). Kapasitas jamaah memadai untuk kegiatan ibadah dan TPA.</p>
-      </div>
-      <div class="box">
-        <span class="badge-slot">Kesehatan</span>
-        <h3>Posyandu &amp; Faskes</h3>
-        <p><strong>Posyandu [Nama Posyandu]</strong> di Balai Warga. Faskes terdekat: <strong>Puskesmas Lendah</strong> (± ... km) &amp; Klinik Pratama.</p>
-      </div>
-      <div class="box">
-        <span class="badge-slot">Sosial &amp; Olahraga</span>
-        <h3>Balai Warga &amp; Lapangan</h3>
-        <p><strong>Balai Padukuhan Panggang</strong> untuk musyawarah &amp; pelayanan, serta <strong>Lapangan Voli / Sepak Bola</strong> untuk olahraga warga.</p>
-      </div>
-      <div class="box">
-        <span class="badge-slot">Pendidikan &amp; Keamanan</span>
-        <h3>Sekolah &amp; Pos Ronda</h3>
-        <p>Akses dekat ke <strong>PAUD/TK, SD Negeri [Nama SD]</strong>, serta <strong>8 Pos Ronda</strong> aktif di setiap lingkungan RT.</p>
-      </div>
-    </div>
-
-    <div class="grid-2 reveal" style="align-items:stretch">
-      <div class="box" style="background:linear-gradient(145deg,var(--primary),#042f2e);color:#fff">
-        <span class="ticker-badge">Peta Fasilitas &amp; RT/RW</span>
-        <h3 style="color:#fff;margin-top:12px">Peta Lokasi Fasilitas Umum &amp; Batas RT/RW</h3>
-        <p style="color:#d1fae5">Gunakan peta interaktif di samping untuk melihat titik lokasi Balai Padukuhan Panggang, Masjid, Lapangan, dan akses jalan utama di Kalurahan Bumirejo, Kapanewon Lendah.</p>
-        <ul class="clean-list" style="margin-top:16px" data-editable="fasilitas_koordinat">
-          <li style="border-color:rgba(255,255,255,0.15)"><span style="color:#fbbf24"><strong>Balai Padukuhan</strong></span><span style="color:#ecfdf5">[RT 03 / RW 02, Panggang]</span></li>
-          <li style="border-color:rgba(255,255,255,0.15)"><span style="color:#fbbf24"><strong>Masjid Utama</strong></span><span style="color:#ecfdf5">[RT 02 / RW 01, Panggang]</span></li>
-          <li style="border-color:rgba(255,255,255,0.15)"><span style="color:#fbbf24"><strong>Lapangan Olahraga</strong></span><span style="color:#ecfdf5">[RT 04 / RW 02, Panggang]</span></li>
-        </ul>
-      </div>
-      <iframe title="Peta Fasilitas Umum Padukuhan Panggang" loading="lazy"
-        style="border:0;width:100%;min-height:320px;border-radius:20px;box-shadow:var(--shadow-sm)"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik">
-      </iframe>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!-- 7. RUANG BERITA DAN KEGIATAN -->
-<!-- ===================================================================== -->
-<section class="section white" id="berita">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 07 · Kabar &amp; Transparansi</span>
-        <h2>Berita dan Kegiatan Padukuhan</h2>
-      </div>
-      <div class="tabs" id="beritaTabs">
-        <button class="tab-btn active" data-filter="all">Semua Kabar</button>
-        <button class="tab-btn" data-filter="kabar">Kabar &amp; Pengumuman</button>
-        <button class="tab-btn" data-filter="kerjabakti">Kerja Bakti &amp; Warga</button>
-        <button class="tab-btn" data-filter="pembangunan">Laporan Pembangunan</button>
-        <button class="tab-btn" data-filter="lomba">Lomba &amp; Hari Besar</button>
-      </div>
-    </div>
-
-    <div class="grid-3 reveal" id="beritaGrid">
-      <article class="box" data-cat="kabar" data-editable="berita_1">
-        <span class="badge-slot badge-amber">Pengumuman Penting</span>
-        <h3>[Judul Pengumuman / Kabar Terbaru Padukuhan]</h3>
-        <p>[Admin: Isi pengumuman jadwal pelayanan, musyawarah padukuhan, atau informasi penting bagi seluruh warga RT 01–08].</p>
-        <small style="color:var(--primary-mid);font-weight:700">📅 [Tanggal Posting · Admin Panggang]</small>
       </article>
-
-      <article class="box" data-cat="kerjabakti" data-editable="berita_2">
-        <span class="badge-slot">Agenda Kerja Bakti</span>
-        <h3>[Kerja Bakti Bersih Lingkungan &amp; Saluran Irigasi]</h3>
-        <p>[Admin: Isi laporan atau jadwal kegiatan gotong royong warga membersihkan jalan padukuhan dan selokan].</p>
-        <small style="color:var(--primary-mid);font-weight:700">📅 [Minggu Pagi, 06.30 WIB]</small>
+      <article class="news-card" data-kat="Pembangunan">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Berita 2">
+        <div class="news-body">
+          <div>
+            <div class="news-date">📅 30 Desember 2026 · Pembangunan</div>
+            <h3 data-editable="b2_title">[Laporan Kegiatan Pembangunan &amp; Infrastruktur]</h3>
+            <p data-editable="b2_desc">[Admin: Isi progres cor blok jalan, lampu penerangan, atau fasilitas umum padukuhan].</p>
+          </div>
+          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
+        </div>
       </article>
-
-      <article class="box" data-cat="pembangunan" data-editable="berita_3">
-        <span class="badge-slot">Laporan Pembangunan</span>
-        <h3>[Realisasi Cor Blok Jalan / Penerangan Lingkungan]</h3>
-        <p>[Admin: Isi laporan transparansi fisik pembangunan infrastruktur padukuhan, sumber dana, dan progres pengerjaan].</p>
-        <small style="color:var(--primary-mid);font-weight:700">📅 [Progres: 100% Selesai]</small>
+      <article class="news-card" data-kat="Lomba">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Berita 3">
+        <div class="news-body">
+          <div>
+            <div class="news-date">📅 29 Desember 2026 · Lomba</div>
+            <h3 data-editable="b3_title">[Informasi Lomba, Kegiatan Warga &amp; Hari Besar]</h3>
+            <p data-editable="b3_desc">[Admin: Isi dokumentasi acara, peringatan hari besar, atau lomba antar-RT Panggang].</p>
+          </div>
+          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
+        </div>
       </article>
-
-      <article class="box" data-cat="lomba" data-editable="berita_4">
-        <span class="badge-slot badge-amber">Lomba &amp; Hari Besar</span>
-        <h3>[Peringatan HUT RI &amp; Lomba Antar-RT Panggang]</h3>
-        <p>[Admin: Isi informasi rangkaian lomba warga, tirakatan malam 17 Agustus, dan peringatan hari besar nasional/keagamaan].</p>
-        <small style="color:var(--primary-mid);font-weight:700">📅 [Agenda Peringatan Hari Besar]</small>
-      </article>
-
-      <article class="box" data-cat="kerjabakti" data-editable="berita_5">
-        <span class="badge-slot">Dokumentasi Acara</span>
-        <h3>[Rapat Koordinasi Pengurus RT, RW, dan PKK]</h3>
-        <p>[Admin: Isi ringkasan hasil rapat koordinasi kegiatan sosial, keamanan lingkungan, dan pemberdayaan warga].</p>
-        <small style="color:var(--primary-mid);font-weight:700">📅 [Balai Padukuhan Panggang]</small>
-      </article>
-
-      <article class="box" data-cat="kabar" data-editable="berita_6">
-        <span class="badge-slot">Kegiatan Warga</span>
-        <h3>[Kegiatan Posyandu Balita &amp; Senam Sehat Lansia]</h3>
-        <p>[Admin: Isi laporan pelaksanaan pemeriksaan kesehatan rutin balita, ibu hamil, dan lansia bersama kader posyandu].</p>
-        <small style="color:var(--primary-mid);font-weight:700">📅 [Rutin Bulanan]</small>
+      <article class="news-card" data-kat="Kerja Bakti">
+        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80" alt="Berita 4">
+        <div class="news-body">
+          <div>
+            <div class="news-date">📅 28 Desember 2026 · Kegiatan Warga</div>
+            <h3 data-editable="b4_title">[Posyandu, Kelompok Tani &amp; Pengumuman Resmi]</h3>
+            <p data-editable="b4_desc">[Admin: Isi jadwal posyandu, pertemuan kelompok tani, atau pengumuman kalurahan].</p>
+          </div>
+          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
+        </div>
       </article>
     </div>
-  </div>
-</section>
+    <div class="pagination">
+      <button class="active">1</button><button>2</button><button>3</button><button>»</button>
+    </div>
+  </section>
 
-<!-- ===================================================================== -->
-<!-- 8. RUANG DATA DAN STATISTIK PADUKUHAN (AGREGAT & GRAFIK) -->
-<!-- ===================================================================== -->
-<section class="section" id="statistik">
-  <div class="wrap">
-    <div class="section-head reveal">
+  <!-- 1. PROFIL PADUKUHAN & APARATUR (ALA KRANDEGAN) -->
+  <section class="section-card" id="profil">
+    <h2 class="section-title"><div><span class="tag-num">01</span>Profil Padukuhan &amp; Aparatur</div></h2>
+    <div class="aparatur-layout" style="margin-bottom:20px">
+      <div class="kades-box">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Foto Dukuh">
+        <b style="color:var(--navy)" data-editable="nama_dukuh">[NAMA DUKUH PANGGANG]</b>
+        <div style="font-size:12.5px;color:var(--blue);font-weight:700">Dukuh Padukuhan Panggang</div>
+        <p style="font-size:12.5px;color:var(--muted)" data-editable="sambutan_dukuh">"Selamat datang di Portal Padukuhan Panggang, Bumirejo, Lendah."</p>
+        <div style="text-align:left;font-size:12px;border-top:1px solid var(--line);padding-top:8px" data-editable="identitas_wilayah">
+          <b>Identitas Wilayah:</b><br>RT / RW: [8 RT / 4 RW]<br>Jumlah KK: [385 KK]<br>Kalurahan: Bumirejo · Lendah
+        </div>
+      </div>
       <div>
-        <span class="kicker">Ruang 08 · Keterbukaan Data</span>
-        <h2>Data dan Statistik Padukuhan</h2>
-      </div>
-      <p>Data ditampilkan dalam bentuk grafik dan angka agregat (jumlah penduduk, KK, gender, usia, pendidikan, pekerjaan, sebaran RT) tanpa menampilkan data pribadi warga.</p>
-    </div>
-
-    <div class="grid-3 reveal" style="margin-bottom:24px">
-      <div class="box">
-        <span class="badge-slot">Demografi Gender &amp; KK</span>
-        <h3>Penduduk, KK &amp; Jenis Kelamin</h3>
-        <div class="bar-group" data-editable="stat_gender">
-          <div class="bar-item">
-            <label><span>Laki-Laki (612 Jiwa)</span><span>49.4%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:49.4%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>Perempuan (628 Jiwa)</span><span>50.6%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:50.6%;background:var(--accent)"></div></div>
-          </div>
-          <div style="font-size:13.5px;color:var(--muted);padding-top:6px">
-            Total Penduduk: <strong>1.240 Jiwa</strong> · Total KK: <strong>385 KK</strong>
-          </div>
+        <div class="staf-grid" data-editable="staf_grid">
+          <div class="staf-card"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Nama Perangkat]</b><small>Sekretaris / Admin</small></div>
+          <div class="staf-card"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Nama Koordinator]</b><small>Pembangunan</small></div>
+          <div class="staf-card"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Nama Ketua PKK]</b><small>Ketua PKK</small></div>
+          <div class="staf-card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Ketua Karang Taruna]</b><small>Pemuda / Sosial</small></div>
         </div>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Kelompok Usia</span>
-        <h3>Komposisi Kelompok Usia</h3>
-        <div class="bar-group" data-editable="stat_usia">
-          <div class="bar-item">
-            <label><span>Anak &amp; Remaja (0–17 Th)</span><span>24% (298)</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:24%"></div></div>
+        <div class="grid-2" style="margin-top:16px">
+          <div class="box">
+            <h4>Sejarah, Asal-Usul &amp; Makna Nama Panggang</h4>
+            <p data-editable="profil_sejarah">[Admin: Isi sejarah berdirinya Panggang, cerita asal-usul, dan makna nama Panggang].</p>
           </div>
-          <div class="bar-item">
-            <label><span>Usia Produktif (18–59 Th)</span><span>58% (719)</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>Lansia (60+ Th)</span><span>18% (223)</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--accent)"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Tingkat Pendidikan</span>
-        <h3>Statistik Pendidikan Warga</h3>
-        <div class="bar-group" data-editable="stat_pendidikan">
-          <div class="bar-item">
-            <label><span>SD / SMP Sederajat</span><span>38%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>SMA / SMK Sederajat</span><span>46%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:46%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>Diploma / Sarjana (D3/S1/S2)</span><span>16%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:16%;background:var(--accent)"></div></div>
+          <div class="box">
+            <h4>Letak Geografis, Batas Wilayah &amp; Visi Misi</h4>
+            <p data-editable="profil_geografis">[Admin: Isi batas Utara/Selatan/Timur/Barat, peta RT/RW, serta Visi &amp; Misi Padukuhan].</p>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="grid-2 reveal">
-      <div class="box">
-        <span class="badge-slot">Mata Pencaharian</span>
-        <h3>Distribusi Mata Pencaharian Utama</h3>
-        <div class="bar-group" data-editable="stat_pekerjaan">
-          <div class="bar-item">
-            <label><span>Petani &amp; Buruh Tani</span><span>36%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:36%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>Wiraswasta / Pedagang / UMKM</span><span>27%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:27%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>Karyawan Swasta &amp; Jasa</span><span>25%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
-          </div>
-          <div class="bar-item">
-            <label><span>ASN / TNI / Polri / Pensiunan</span><span>12%</span></label>
-            <div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--accent)"></div></div>
-          </div>
-        </div>
+  <!-- 8. STATISTIK PENDUDUK (LINGKARAN ALA KRANDEGAN + AGREGAT) -->
+  <section class="stat-banner" id="statistik">
+    <div style="text-align:center">
+      <div style="font-size:12px;letter-spacing:0.16em;color:#fde68a;font-weight:800">RUANG 08 · DATA AGREGAT (TANPA DATA PRIBADI)</div>
+      <h2 style="margin:4px 0;font-size:32px;font-weight:900">STATISTIK PENDUDUK PADUKUHAN PANGGANG</h2>
+      <div style="font-size:14px;color:#cbd5e1">Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo</div>
+    </div>
+    <div class="ring-grid">
+      <div class="ring" style="background:conic-gradient(#06b6d4 0% 49%, rgba(255,255,255,0.15) 49% 100%)">
+        <div class="ring-content"><b data-editable="stat_lk">612</b><span>Laki-laki</span></div>
       </div>
-
-      <div class="box">
-        <span class="badge-slot badge-amber">Persebaran Wilayah</span>
-        <h3>Persebaran Penduduk &amp; KK per RT (Agregat)</h3>
-        <table class="clean-table" data-editable="stat_per_rt">
-          <thead><tr><th>Wilayah RT</th><th>Jumlah KK</th><th>Jumlah Jiwa</th><th>Persentase</th></tr></thead>
-          <tbody>
-            <tr><td>RT 01 &amp; RT 02 (RW 01)</td><td>[98 KK]</td><td>[315 Jiwa]</td><td>25.4%</td></tr>
-            <tr><td>RT 03 &amp; RT 04 (RW 02)</td><td>[102 KK]</td><td>[328 Jiwa]</td><td>26.5%</td></tr>
-            <tr><td>RT 05 &amp; RT 06 (RW 03)</td><td>[94 KK]</td><td>[302 Jiwa]</td><td>24.3%</td></tr>
-            <tr><td>RT 07 &amp; RT 08 (RW 04)</td><td>[91 KK]</td><td>[295 Jiwa]</td><td>23.8%</td></tr>
-          </tbody>
-        </table>
+      <div class="ring" style="background:conic-gradient(#ec4899 0% 51%, rgba(255,255,255,0.15) 51% 100%)">
+        <div class="ring-content"><b data-editable="stat_pr">628</b><span>Perempuan</span></div>
+      </div>
+      <div class="ring" style="background:conic-gradient(#22c55e 0% 100%)">
+        <div class="ring-content"><b data-editable="stat_tot">1.240</b><span>TOTAL JIWA</span></div>
       </div>
     </div>
-  </div>
-</section>
+    <div class="grid-4" style="margin-top:26px;color:#0f172a">
+      <div class="box" data-editable="stat_usia"><h4>Kelompok Usia</h4><p>0–17 Th: [298]<br>18–59 Th: [719]<br>60+ Th: [223]</p></div>
+      <div class="box" data-editable="stat_didik"><h4>Tingkat Pendidikan</h4><p>SD/SMP: [38%]<br>SMA/SMK: [46%]<br>D3/S1+: [16%]</p></div>
+      <div class="box" data-editable="stat_kerja"><h4>Mata Pencaharian</h4><p>Tani: [36%] · UMKM: [27%]<br>Karyawan: [25%] · ASN/Lain: [12%]</p></div>
+      <div class="box" data-editable="stat_rt"><h4>Sebaran per RT &amp; KK</h4><p>Total KK: [385 KK]<br>RT 01–04: [..] · RT 05–08: [..]</p></div>
+    </div>
+  </section>
 
-<!-- ===================================================================== -->
-<!-- 9. RUANG GALERI DAN DOKUMENTASI -->
-<!-- ===================================================================== -->
-<section class="section white" id="galeri">
-  <div class="wrap">
-    <div class="section-head reveal">
+  <!-- 9. GALERI FOTO STRIP (ALA KRANDEGAN) + VIDEO -->
+  <section class="section-card" id="galeri">
+    <h2 class="section-title"><div><span class="tag-num">09</span>Galeri &amp; Dokumentasi</div></h2>
+    <div class="galeri-strip">
       <div>
-        <span class="kicker">Ruang 09 · Arsip Visual</span>
-        <h2>Galeri dan Dokumentasi</h2>
+        <div style="font-size:28px;font-weight:900">📷 Galeri<br><span style="color:#fde047">FOTO</span></div>
+        <small style="color:#e0f2fe">Wilayah, Kegiatan, Pembangunan &amp; Sejarah</small>
       </div>
-      <div class="tabs" id="galeriTabs">
-        <button class="tab-btn active" data-filter="all">Semua Media</button>
-        <button class="tab-btn" data-filter="wilayah">Foto Wilayah</button>
-        <button class="tab-btn" data-filter="kegiatan">Kegiatan &amp; Pembangunan</button>
-        <button class="tab-btn" data-filter="sejarah">Foto Sejarah</button>
-        <button class="tab-btn" data-filter="video">Video Profil &amp; Wawancara</button>
-      </div>
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Foto Wilayah" onclick="openLB('Foto Wilayah Panggang','[Admin: Keterangan foto wilayah]')">
+      <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" alt="Foto Kegiatan" onclick="openLB('Dokumentasi Kegiatan','[Admin: Keterangan foto kegiatan]')">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Foto Pembangunan" onclick="openLB('Dokumentasi Pembangunan','[Admin: Keterangan pembangunan]')">
+      <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80" alt="Foto Sejarah Tempo Dulu" onclick="openLB('Foto Sejarah Tempo Dulu','[Admin: Arsip sejarah Panggang]')">
     </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="box" data-editable="vid_profil"><h4>🎬 Video Profil Padukuhan</h4><p>[Admin: Tempelkan link/embed YouTube Video Profil Padukuhan Panggang].</p></div>
+      <div class="box" data-editable="vid_wawancara"><h4>🎙️ Video Wawancara Tokoh Masyarakat</h4><p>[Admin: Tempelkan link/embed YouTube wawancara tokoh &amp; sesepuh Panggang].</p></div>
+    </div>
+  </section>
 
-    <div class="grid-3 reveal" id="galeriGrid">
-      <div class="gal-card" data-cat="wilayah" onclick="openLightbox('Suasana Persawahan & Lingkungan Padukuhan Panggang', 'Dokumentasi panorama wilayah pertanian dan permukiman warga.')">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Foto Wilayah Panggang">
-        <div class="gal-cap"><span class="badge-slot">Foto Wilayah</span><b>Panorama Wilayah Padukuhan Panggang</b><small>Klik untuk memperbesar tampilan</small></div>
-      </div>
+  <!-- 2. PEMERINTAHAN & KELEMBAGAAN -->
+  <section class="section-card" id="pemerintahan">
+    <h2 class="section-title"><div><span class="tag-num">02</span>Pemerintahan dan Kelembagaan</div></h2>
+    <div class="grid-3">
+      <div class="box" data-editable="lem_rtrw"><h4>Ketua RT &amp; RW</h4><p>RW 01–04: [Nama Ketua RW]<br>RT 01–08: [Nama Ketua RT]</p></div>
+      <div class="box" data-editable="lem_pkk"><h4>PKK, Dasawisma &amp; Karang Taruna</h4><p>PKK: [Ketua] · Dasawisma: [Kelompok]<br>Karang Taruna: [Ketua Pemuda]</p></div>
+      <div class="box" data-editable="lem_tani"><h4>Kelompok Tani, Takmir &amp; Sosial</h4><p>Kelompok Tani: [Ketua] · Takmir Masjid: [Ketua]<br>Program Kerja: [Agenda Rutin]</p></div>
+    </div>
+  </section>
 
-      <div class="gal-card" data-cat="kegiatan" onclick="openLightbox('Dokumentasi Gotong Royong & Kegiatan Warga', 'Kebersamaan warga dalam kerja bakti dan musyawarah padukuhan.')">
-        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Dokumentasi Kegiatan">
-        <div class="gal-cap"><span class="badge-slot">Dokumentasi Kegiatan</span><b>Musyawarah &amp; Gotong Royong Warga</b><small>Klik untuk memperbesar tampilan</small></div>
-      </div>
+  <!-- 4. UMKM & EKONOMI LOKAL -->
+  <section class="section-card" id="umkm">
+    <h2 class="section-title"><div><span class="tag-num">04</span>UMKM dan Ekonomi Lokal</div><button class="btn btn-sm" onclick="openModal('Pendaftaran UMKM Warga')">+ Daftarkan Usaha</button></h2>
+    <div class="grid-3">
+      <div class="box" data-editable="umkm_a"><h4>Produk Unggulan</h4><p>[Nama Produk] — Harga: Rp [..] · WA: [08xx]</p></div>
+      <div class="box" data-editable="umkm_b"><h4>Warung &amp; Toko Lokal</h4><p>[Nama Warung] — Harga: Rp [..] · WA: [08xx]</p></div>
+      <div class="box" data-editable="umkm_c"><h4>Jasa Pertukangan &amp; Katering</h4><p>[Nama Jasa] — Tarif: Rp [..] · WA: [08xx]</p></div>
+    </div>
+  </section>
 
-      <div class="gal-card" data-cat="kegiatan" onclick="openLightbox('Dokumentasi Pembangunan Infrastruktur', 'Pembangunan sarana jalan lingkungan dan fasilitas umum padukuhan.')">
-        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Dokumentasi Pembangunan">
-        <div class="gal-cap"><span class="badge-slot">Dokumentasi Pembangunan</span><b>Pembangunan Sarana &amp; Jalan Lingkungan</b><small>Klik untuk memperbesar tampilan</small></div>
-      </div>
+  <!-- 5. BUDAYA, TRADISI & SEJARAH -->
+  <section class="section-card" id="budaya">
+    <h2 class="section-title"><div><span class="tag-num">05</span>Budaya, Tradisi, dan Sejarah</div></h2>
+    <div class="grid-3">
+      <div class="box" data-editable="bud_1"><h4>Tokoh Lokal &amp; Cerita Rakyat</h4><p>[Biografi tokoh lokal &amp; legenda Panggang]</p></div>
+      <div class="box" data-editable="bud_2"><h4>Tradisi, Adat &amp; Kesenian</h4><p>[Merti Dusun, kesenian lokal &amp; keagamaan]</p></div>
+      <div class="box" data-editable="bud_3"><h4>Dokumentasi &amp; Kalender Budaya</h4><p>[Arsip sejarah &amp; jadwal kegiatan tahunan]</p></div>
+    </div>
+  </section>
 
-      <div class="gal-card" data-cat="sejarah" onclick="openLightbox('Arsip Foto Sejarah Tempo Dulu Panggang', 'Dokumentasi arsip sejarah perkembangan Padukuhan Panggang dari masa ke masa.')">
-        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80" alt="Foto Sejarah Tempo Dulu">
-        <div class="gal-cap"><span class="badge-slot badge-amber">Foto Sejarah Tempo Dulu</span><b>Arsip Sejarah &amp; Dokumentasi Lawas</b><small>[Admin: Ganti dengan foto arsip padukuhan]</small></div>
-      </div>
+  <!-- 6. FASILITAS UMUM & PETA -->
+  <section class="section-card" id="fasilitas">
+    <h2 class="section-title"><div><span class="tag-num">06</span>Fasilitas Umum &amp; Peta Wilayah</div></h2>
+    <div class="grid-4" style="margin-bottom:14px" data-editable="fas_list">
+      <div class="box"><h4>Masjid, Musala &amp; Balai</h4><p>[Daftar masjid, musala &amp; balai warga]</p></div>
+      <div class="box"><h4>Posyandu &amp; Faskes</h4><p>[Posyandu &amp; Puskesmas terdekat]</p></div>
+      <div class="box"><h4>Lapangan &amp; Sekolah</h4><p>[Lapangan olahraga &amp; PAUD/SD]</p></div>
+      <div class="box"><h4>Pos Ronda</h4><p>[8 Pos Ronda RT 01–08]</p></div>
+    </div>
+    <iframe title="Peta Wilayah Panggang" loading="lazy" style="border:0;width:100%;height:280px;border-radius:8px" src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik"></iframe>
+  </section>
 
-      <div class="box" data-cat="video" data-editable="galeri_video_profil">
-        <span class="badge-slot badge-amber">Video Profil Padukuhan</span>
-        <h3>Video Profil Padukuhan Panggang</h3>
-        <p>[Admin: Tempelkan tautan YouTube / Google Drive video profil resmi Padukuhan Panggang di sini].</p>
-        <div style="background:#042f2e;color:#a7f3d0;border-radius:14px;padding:24px;text-align:center;margin-top:12px">
-          ▶ Ruang Sematan Video Profil<br><small>[Slot Embed YouTube Video Profil]</small>
+  <!-- 3. LAYANAN MANDIRI & PENGADUAN (ALA KRANDEGAN) -->
+  <section class="section-card" id="layanan">
+    <h2 class="section-title"><div><span class="tag-num">03</span>Layanan Masyarakat &amp; Aspirasi</div></h2>
+    <div class="banner-split" style="margin-bottom:14px">
+      <div class="info-banner">
+        <div>
+          <h3 style="margin:0;color:var(--navy)">LAYANAN MANDIRI</h3>
+          <small style="color:var(--muted)">Surat Pengantar, Domisili, SKU, Syarat &amp; Info Bansos</small>
         </div>
+        <button class="btn" onclick="openModal('Permohonan Surat Pengantar')">AJUKAN</button>
       </div>
-
-      <div class="box" data-cat="video" data-editable="galeri_video_wawancara">
-        <span class="badge-slot badge-amber">Video Wawancara Tokoh</span>
-        <h3>Wawancara Sesepuh &amp; Tokoh Masyarakat</h3>
-        <p>[Admin: Tempelkan tautan video wawancara sejarah lisan dan pesan tokoh masyarakat Panggang].</p>
-        <div style="background:#042f2e;color:#a7f3d0;border-radius:14px;padding:24px;text-align:center;margin-top:12px">
-          🎙️ Ruang Sematan Video Wawancara<br><small>[Slot Embed YouTube Wawancara Tokoh]</small>
+      <div class="info-banner">
+        <div>
+          <h3 style="margin:0;color:var(--navy)">KONTAK DUKUH &amp; ADUAN</h3>
+          <small style="color:var(--muted)" data-editable="kontak_dukuh">WA Dukuh: [0812-XXXX-XXXX] · Pengaduan Warga</small>
         </div>
+        <button class="btn btn-amber" onclick="openModal('Pengaduan & Aspirasi Warga')">LAPOR</button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================================================================== -->
-<!-- 10. RUANG INFORMASI WARGA DAN PERANTAU -->
-<!-- ===================================================================== -->
-<section class="section" id="perantau">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="kicker">Ruang 10 · Jejaring Diaspora &amp; Komunitas</span>
-        <h2>Informasi Warga dan Perantau</h2>
-      </div>
-      <p>Direktori komunitas, info warga Panggang di perantauan, bursa kerja/lowongan, info beasiswa, donasi sosial, program kontribusi, dan formulir partisipasi.</p>
+  <!-- 10. WARGA & PERANTAU -->
+  <section class="section-card" id="perantau">
+    <h2 class="section-title"><div><span class="tag-num">10</span>Informasi Warga dan Perantau</div></h2>
+    <div class="grid-3">
+      <div class="box" data-editable="per_1"><h4>Direktori Komunitas &amp; Perantau</h4><p>[Paguyuban perantau &amp; komunitas lokal]</p></div>
+      <div class="box" data-editable="per_2"><h4>Bursa Kerja &amp; Beasiswa</h4><p>[Info lowongan kerja &amp; beasiswa pelajar]</p></div>
+      <div class="box" data-editable="per_3"><h4>Donasi &amp; Kontribusi Kampung</h4><p>[Program sosial, donasi &amp; partisipasi warga]</p></div>
     </div>
+    <div style="margin-top:12px"><button class="btn" onclick="openModal('Formulir Partisipasi Warga & Perantau')">Isi Formulir Partisipasi Warga / Perantau</button></div>
+  </section>
 
-    <div class="grid-3 reveal" style="margin-bottom:24px">
-      <div class="box">
-        <span class="badge-slot">Komunitas &amp; Paguyuban</span>
-        <h3>Direktori Komunitas &amp; Perantau</h3>
-        <p data-editable="perantau_komunitas"><strong>Paguyuban Perantau Panggang:</strong> [Admin: Isi informasi koordinator perantau Jabodetabek, luar Jawa, dan luar negeri serta grup komunikasi resmi].</p>
-        <p data-editable="perantau_direktori"><strong>Direktori Komunitas Lokal:</strong> [Komunitas Tani, Kader Kesehatan, Pemuda Karang Taruna, Kelompok Seni].</p>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot badge-amber">Karier &amp; Pendidikan</span>
-        <h3>Bursa Kerja &amp; Informasi Beasiswa</h3>
-        <p data-editable="perantau_loker"><strong>Info Lowongan Kerja:</strong> [Admin: Isi info lowongan pekerjaan terbaru di Kulon Progo, DIY, maupun informasi kerja dari jaringan perantau].</p>
-        <p data-editable="perantau_beasiswa"><strong>Info Beasiswa:</strong> [Informasi beasiswa pelajar/mahasiswa berprestasi dan bantuan pendidikan bagi putra-putri Panggang].</p>
-      </div>
-
-      <div class="box">
-        <span class="badge-slot">Gotong Royong Jarak Jauh</span>
-        <h3>Kegiatan Sosial, Donasi &amp; Kontribusi</h3>
-        <p data-editable="perantau_donasi"><strong>Kegiatan Sosial &amp; Donasi:</strong> [Santunan yatim/dhuafa, bantuan bencana/musibah warga, dan kas sosial padukuhan].</p>
-        <p data-editable="perantau_kontribusi"><strong>Program Kontribusi Kampung Halaman:</strong> [Program mentoring pemuda, hibah buku/fasilitas, atau investasi UMKM lokal].</p>
-      </div>
+  <!-- 3 KOLOM BAWAH: PETA, KATEGORI, ARSIP (ALA KRANDEGAN) -->
+  <section class="three-col">
+    <div class="section-card" style="margin:0">
+      <h3 style="margin:0 0 10px;color:var(--navy)">Peta Wilayah</h3>
+      <iframe title="Peta Mini" loading="lazy" style="border:0;width:100%;height:190px;border-radius:6px" src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik"></iframe>
     </div>
-
-    <div class="form-card reveal">
-      <h3>Formulir Partisipasi Warga &amp; Pendataan Perantau</h3>
-      <p>Warga berdomisili maupun perantau asal Padukuhan Panggang dapat mengisi formulir ini untuk pendataan jejaring, info lowongan, atau kontribusi sosial.</p>
-      <form class="fgrid" onsubmit="handleFormSubmit(event, 'Partisipasi Warga & Perantau')">
-        <input type="text" placeholder="Nama Lengkap" required>
-        <input type="text" placeholder="Asal RT/RW di Panggang &amp; Kota Domisili Sekarang" required>
-        <select required>
-          <option value="">Jenis Partisipasi</option>
-          <option>Pendataan Warga Panggang di Perantauan</option>
-          <option>Berbagi Info Lowongan Kerja / Beasiswa</option>
-          <option>Kontribusi Program Sosial / Donasi Kampung Halaman</option>
-          <option>Pendaftaran Anggota Komunitas Lokal</option>
-        </select>
-        <input type="tel" placeholder="Nomor WhatsApp Aktif" required>
-        <textarea placeholder="Tuliskan detail pesan, info lowongan, atau bentuk kontribusi Anda..." required></textarea>
-        <button type="submit" class="btn">Kirim Formulir Partisipasi</button>
-      </form>
+    <div class="section-card" style="margin:0">
+      <h3 style="margin:0 0 10px;color:var(--navy)">Menu Kategori</h3>
+      <ul class="mini-list">
+        <li><a href="#profil">▸ Profil &amp; Sejarah Panggang</a></li>
+        <li><a href="#pemerintahan">▸ Pemerintahan &amp; RT/RW</a></li>
+        <li><a href="#layanan">▸ Layanan &amp; Bansos</a></li>
+        <li><a href="#umkm">▸ UMKM &amp; Ekonomi Lokal</a></li>
+        <li><a href="#budaya">▸ Budaya &amp; Tradisi</a></li>
+      </ul>
     </div>
-  </div>
-</section>
+    <div class="section-card" style="margin:0">
+      <h3 style="margin:0 0 10px;color:var(--navy)">Arsip Ruang</h3>
+      <ul class="mini-list">
+        <li><a href="#fasilitas">▸ Fasilitas Umum</a></li>
+        <li><a href="#berita">▸ Berita &amp; Kegiatan</a></li>
+        <li><a href="#statistik">▸ Data &amp; Statistik</a></li>
+        <li><a href="#galeri">▸ Galeri &amp; Video</a></li>
+        <li><a href="#perantau">▸ Warga &amp; Perantau</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
 
-<!-- FOOTER -->
+<!-- FOOTER & JAM KERJA (ALA KRANDEGAN) -->
 <footer class="footer">
-  <div class="wrap">
-    <div class="footgrid">
-      <div>
-        <div class="brand" style="color:#fff;margin-bottom:12px">
-          <div class="brandmark">P</div>
-          <div>PANGGANG DIGITAL<small style="color:#6ee7b7">Kalurahan Bumirejo · Lendah</small></div>
-        </div>
-        <p>Portal informasi terpadu dan pelayanan publik Padukuhan Panggang, Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo, D.I. Yogyakarta.</p>
-      </div>
-      <div>
-        <h4>Ruang 01 – 05</h4>
-        <div style="display:grid;gap:7px">
-          <a href="#profil">1. Profil Padukuhan</a>
-          <a href="#pemerintahan">2. Pemerintahan &amp; Lembaga</a>
-          <a href="#layanan">3. Layanan Masyarakat</a>
-          <a href="#umkm">4. UMKM &amp; Ekonomi Lokal</a>
-          <a href="#budaya">5. Budaya, Tradisi &amp; Sejarah</a>
-        </div>
-      </div>
-      <div>
-        <h4>Ruang 06 – 10</h4>
-        <div style="display:grid;gap:7px">
-          <a href="#fasilitas">6. Fasilitas Umum</a>
-          <a href="#berita">7. Berita &amp; Kegiatan</a>
-          <a href="#statistik">8. Data &amp; Statistik</a>
-          <a href="#galeri">9. Galeri &amp; Dokumentasi</a>
-          <a href="#perantau">10. Warga &amp; Perantau</a>
-        </div>
-      </div>
-      <div>
-        <h4>Sekretariat Padukuhan</h4>
-        <p>Balai Padukuhan Panggang<br>Kalurahan Bumirejo, Kapanewon Lendah<br>Kabupaten Kulon Progo, DIY 55663</p>
-      </div>
+  <div class="footer-inner">
+    <div>
+      <h4 style="color:#fde047;margin:0 0 8px">Jam Kerja Pelayanan</h4>
+      <table class="jam-tbl">
+        <tr><td>Senin – Kamis</td><td>08:00</td><td>15:00</td></tr>
+        <tr><td>Jum'at</td><td>08:00</td><td>11:30</td></tr>
+        <tr><td>Sabtu</td><td>08:00</td><td>13:00</td></tr>
+      </table>
     </div>
-    <div class="copyright">
-      <span>© 2026 Panggang Digital — Padukuhan Panggang, Bumirejo, Lendah.</span>
-      <span>10 Ruang Informasi Terpadu · Siap Kelola Admin</span>
+    <div style="text-align:center">
+      <div class="emblem" style="margin:0 auto 8px">P</div>
+      <b style="color:#fff">Padukuhan Panggang</b><br>
+      <small>Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo</small>
+    </div>
+    <div>
+      <h4 style="color:#fde047;margin:0 0 8px">Kontak &amp; Sekretariat</h4>
+      <small>Balai Padukuhan Panggang, Bumirejo, Lendah, Kulon Progo, DIY 55663</small>
     </div>
   </div>
 </footer>
 
-<!-- MODAL LAYANAN & LIGHTBOX -->
-<dialog id="actionModal">
-  <form method="dialog" onsubmit="handleFormSubmit(event, document.getElementById('modalJenis').value)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0;color:var(--primary);font-family:'Plus Jakarta Sans',sans-serif" id="modalJudul">Pengajuan Layanan</h3>
-      <button type="button" onclick="document.getElementById('actionModal').close()" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button>
+<!-- FLOATING DOCK KANAN (ALA KRANDEGAN) -->
+<div class="float-dock">
+  <a href="#profil" title="Aparatur">👤</a>
+  <a href="#layanan" title="Pengaduan">❗</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ke Atas">↑</button>
+</div>
+
+<!-- MODAL -->
+<dialog id="modalForm">
+  <form method="dialog" onsubmit="submitForm(event)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle" style="margin:0;color:var(--navy)">Formulir</h3>
+      <button type="button" onclick="document.getElementById('modalForm').close()" style="border:0;background:none;font-size:18px;cursor:pointer">✕</button>
     </div>
-    <label style="font-size:13px;font-weight:700">Jenis Pengajuan</label>
-    <input type="text" id="modalJenis" readonly style="background:#f1f5f9;font-weight:600">
-    <label style="font-size:13px;font-weight:700">Nama Lengkap</label>
-    <input type="text" placeholder="Masukkan nama lengkap sesuai KTP" required>
-    <label style="font-size:13px;font-weight:700">RT / RW &amp; Nomor WhatsApp</label>
-    <input type="text" placeholder="Contoh: RT 02 / RW 01 - 081234567890" required>
-    <label style="font-size:13px;font-weight:700">Keterangan / Keperluan</label>
-    <textarea rows="3" placeholder="Tuliskan keperluan pengajuan atau detail usaha..." required></textarea>
-    <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button type="button" class="tab-btn" onclick="document.getElementById('actionModal').close()">Batal</button>
-      <button type="submit" class="btn btn-primary">Kirim Pengajuan</button>
-    </div>
+    <input type="text" id="modalJenis" readonly style="background:#f1f5f9;font-weight:700">
+    <input type="text" placeholder="Nama Lengkap" required>
+    <input type="text" placeholder="RT / RW &amp; No. WhatsApp" required>
+    <textarea rows="3" placeholder="Detail keperluan / pesan..." required></textarea>
+    <button type="submit" class="btn">Kirim</button>
   </form>
 </dialog>
 
-<dialog id="lightboxModal">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <h3 style="margin:0;color:var(--primary)" id="lbTitle">Dokumentasi</h3>
-    <button type="button" onclick="document.getElementById('lightboxModal').close()" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button>
+<dialog id="lbModal">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3 id="lbTitle" style="margin:0;color:var(--navy)">Dokumentasi</h3>
+    <button type="button" onclick="document.getElementById('lbModal').close()" style="border:0;background:none;font-size:18px;cursor:pointer">✕</button>
   </div>
-  <p id="lbDesc" style="color:var(--muted);font-size:14px"></p>
+  <p id="lbDesc" style="color:var(--muted)"></p>
 </dialog>
 
-<button class="btt" id="bttBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">↑</button>
-<div class="toast" id="toast"></div>
-
 <script>
-// 1. Live Clock
-function updateClock() {
-  const now = new Date();
-  const opts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
-  document.getElementById('liveClock').textContent = now.toLocaleDateString('id-ID', opts) + ' WIB';
+// Jam Header
+function updateJam() {
+  const d = new Date();
+  document.getElementById('jamHeader').innerHTML =
+    d.toLocaleDateString('id-ID', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) + '<br>' +
+    d.toLocaleTimeString('id-ID') + ' WIB';
 }
-updateClock();
-setInterval(updateClock, 30000);
+updateJam(); setInterval(updateJam, 1000);
 
-// 2. Sticky Navbar & Back-to-Top
-const navbar = document.getElementById('navbar');
-const bttBtn = document.getElementById('bttBtn');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 30);
-  bttBtn.classList.toggle('show', window.scrollY > 400);
-});
+// Slideshow Berita / Artikel Paling Atas
+let slideIdx = 0;
+const track = document.getElementById('slidesTrack');
+const dotsWrap = document.getElementById('sliderDots');
+const totalSlides = track.children.length;
+for (let i = 0; i < totalSlides; i++) {
+  const b = document.createElement('button');
+  b.className = i === 0 ? 'active' : '';
+  b.onclick = () => goSlide(i);
+  dotsWrap.appendChild(b);
+}
+function goSlide(i) {
+  slideIdx = (i + totalSlides) % totalSlides;
+  track.style.transform = `translateX(-${slideIdx * 100}%)`;
+  [...dotsWrap.children].forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+}
+function moveSlide(step) { goSlide(slideIdx + step); }
+setInterval(() => moveSlide(1), 5500);
 
-// 3. Scroll Reveal
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// 4. Filter Tabs Helper (UMKM, Berita, Galeri)
-function setupFilterTabs(tabContainerId, gridId) {
-  const tabs = document.querySelectorAll(`#${tabContainerId} .tab-btn`);
-  const items = document.querySelectorAll(`#${gridId} > *`);
-  tabs.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabs.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      items.forEach(item => {
-        item.style.display = (filter === 'all' || item.dataset.cat === filter) ? '' : 'none';
-      });
-    });
+// Filter & Cari Berita
+let katAktif = 'all';
+function setKatBerita(k) { katAktif = k; filterBerita(); }
+function filterBerita() {
+  const q = document.getElementById('cariInput').value.toLowerCase().trim();
+  document.querySelectorAll('#newsGrid .news-card').forEach(c => {
+    const matchKat = katAktif === 'all' || c.dataset.kat === katAktif;
+    const matchQ = !q || c.innerText.toLowerCase().includes(q);
+    c.style.display = (matchKat && matchQ) ? 'grid' : 'none';
   });
 }
-setupFilterTabs('umkmTabs', 'umkmGrid');
-setupFilterTabs('beritaTabs', 'beritaGrid');
-setupFilterTabs('galeriTabs', 'galeriGrid');
 
-// 5. Modal & Toast
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 4200);
-}
-function openLayananModal(jenis) {
-  document.getElementById('modalJudul').textContent = jenis;
+// Modal & Lightbox
+function openModal(jenis) {
+  document.getElementById('modalTitle').textContent = jenis;
   document.getElementById('modalJenis').value = jenis;
-  document.getElementById('actionModal').showModal();
+  document.getElementById('modalForm').showModal();
 }
-function openLightbox(title, desc) {
-  document.getElementById('lbTitle').textContent = title;
-  document.getElementById('lbDesc').textContent = desc;
-  document.getElementById('lightboxModal').showModal();
+function openLB(t, d) {
+  document.getElementById('lbTitle').textContent = t;
+  document.getElementById('lbDesc').textContent = d;
+  document.getElementById('lbModal').showModal();
 }
-function handleFormSubmit(e, kategori) {
+function submitForm(e) {
   e.preventDefault();
-  const tiket = 'PG-' + Math.floor(1000 + Math.random() * 9000);
-  if (document.getElementById('actionModal').open) document.getElementById('actionModal').close();
+  alert('Terkirim! No. Tiket: PG-' + Math.floor(1000 + Math.random() * 9000));
+  document.getElementById('modalForm').close();
   e.target.reset();
-  showToast(`${kategori} berhasil dikirim! Nomor Tiket: #${tiket}`);
 }
 
-// 6. Mode Admin (Inline Content Editor + LocalStorage + JSON Export)
-const STORAGE_KEY = 'panggang_digital_cms_v1';
-let isAdmin = false;
-
-function loadSavedContent() {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+// Mode Admin Inline + LocalStorage
+const KEY = 'panggang_krandegan_v1';
+let adminOn = false;
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+document.querySelectorAll('[data-editable]').forEach(el => {
+  const k = el.getAttribute('data-editable');
+  if (saved[k]) el.innerHTML = saved[k];
+});
+function toggleAdmin() {
+  adminOn = !adminOn;
+  document.body.classList.toggle('admin-mode', adminOn);
+  document.getElementById('adminBtn').textContent = adminOn ? 'Selesai Edit' : 'Mode Admin';
   document.querySelectorAll('[data-editable]').forEach(el => {
-    const key = el.getAttribute('data-editable');
-    if (saved[key]) el.innerHTML = saved[key];
+    el.contentEditable = adminOn ? 'true' : 'false';
+    el.oninput = () => {
+      const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      s[el.getAttribute('data-editable')] = el.innerHTML;
+      localStorage.setItem(KEY, JSON.stringify(s));
+    };
   });
 }
-loadSavedContent();
-
-function toggleAdminMode() {
-  isAdmin = !isAdmin;
-  document.body.classList.toggle('admin-mode', isAdmin);
-  const btn = document.getElementById('toggleAdminBtn');
-  btn.textContent = isAdmin ? 'Selesai Edit' : 'Mode Admin';
-  btn.classList.toggle('btn-primary', isAdmin);
-  btn.classList.toggle('btn-outline', !isAdmin);
-
-  document.querySelectorAll('[data-editable]').forEach(el => {
-    el.contentEditable = isAdmin ? 'true' : 'false';
-    if (isAdmin) {
-      el.oninput = () => {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        saved[el.getAttribute('data-editable')] = el.innerHTML;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      };
-    }
-  });
-  showToast(isAdmin ? 'Mode Admin Aktif: Klik teks bertanda garis putus-putus untuk mengisi data.' : 'Perubahan disimpan otomatis di perangkat.');
+function exportJSON() {
+  const blob = new Blob([localStorage.getItem(KEY) || '{}'], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'panggang-data.json'; a.click();
 }
-
-function exportAdminData() {
-  const saved = localStorage.getItem(STORAGE_KEY) || '{}';
-  const blob = new Blob([saved], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'data-panggang-digital.json';
-  a.click();
-  showToast('File backup data-panggang-digital.json berhasil diunduh.');
-}
-
-function resetAdminData() {
-  if (confirm('Kembalikan semua slot teks ke template awal?')) {
-    localStorage.removeItem(STORAGE_KEY);
-    location.reload();
-  }
+function resetJSON() {
+  if (confirm('Reset semua isian admin?')) { localStorage.removeItem(KEY); location.reload(); }
 }
 </script>
 </body>
 </html>
+
+```
