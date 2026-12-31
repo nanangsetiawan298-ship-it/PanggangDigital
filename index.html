@@ -40,8 +40,8 @@ dialog{border:0;border-radius:18px;width:min(500px,94vw);padding:22px}dialog inp
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ISI TIGA BARIS INI (lihat PANDUAN.txt)
-const SUPABASE_URL='https://kaycbhvxeqxsmdopzykp.supabase.co';
-const SUPABASE_KEY='sb_publishable_-LgggOBLFj_9xlVRPS_23g_bJNQPqg0';
+const SUPABASE_URL='';
+const SUPABASE_KEY='';
 let WA='085865345493';
 
 const $=i=>document.getElementById(i);
@@ -89,7 +89,8 @@ const cek=r=>{if(r.error)throw r.error;return r};
 function edit(x){form(x.id?'Ubah konten':'Tambah konten',[['bagian','Bagian','select',x.bagian],['judul','Judul','text',x.judul],['isi','Isi artikel','area',x.isi],['file','Foto atau video','file'],['tautan','Tautan (https://)','url',x.tautan],['angka','Angka statistik (opsional)','number',x.angka],['tanggal','Tanggal','date',x.tanggal]],async f=>{
  if(!f.judul.value.trim())throw Error('Judul wajib diisi.');
  const o={bagian:f.bagian.value,judul:f.judul.value,isi:f.isi.value,tautan:f.tautan.value,angka:f.angka.value===''?null:+f.angka.value,tanggal:f.tanggal.value||null};
- const file=f.file.files[0];
+ let file=f.file.files[0];
+ if(file&&file.type.startsWith('image')){file=await potong(file,4/3);if(!file)throw Error('Unggah dibatalkan.')}
  if(file){const p=Date.now()+'.'+file.name.split('.').pop();cek(await db.storage.from('media').upload(p,file));o.media=db.storage.from('media').getPublicUrl(p).data.publicUrl;o.tipe=file.type.startsWith('video')?'video':'foto'}
  cek(x.id?await db.from('konten').update(o).eq('id',x.id):await db.from('konten').insert(o));muat()})}
 $('auth').onclick=async()=>{
@@ -122,9 +123,9 @@ async function atur(k,v){
 }
 const pilih=document.createElement('input');pilih.type='file';pilih.accept='image/jpeg,image/png,image/webp';
 let target;
-pilih.onchange=async()=>{const f=pilih.files[0];if(!f)return;const p=Date.now()+'.'+f.name.split('.').pop();toast('Mengunggah…');
+pilih.onchange=async()=>{let f=pilih.files[0];pilih.value='';if(!f)return;const t=foto.find(x=>x.k==target).e;try{f=await potong(f,t.clientWidth/t.clientHeight||4/3)}catch(e){return toast(e.message)}if(!f)return;const p=Date.now()+'.'+f.name.split('.').pop();toast('Mengunggah…');
  const r=await db.storage.from('media').upload(p,f);if(r.error)return toast('Gagal mengunggah: '+r.error.message);
- await atur(target,db.storage.from('media').getPublicUrl(p).data.publicUrl);pilih.value=''};
+ await atur(target,db.storage.from('media').getPublicUrl(p).data.publicUrl)};
 document.addEventListener('click',e=>{
  if(!ubah||e.target.closest('dialog,#bar,.dyn,.alat,#auth,#menubtn,.links'))return;
  const g=foto.find(x=>x.e==e.target);
@@ -146,5 +147,31 @@ function terap(){
  blok.forEach(x=>{const sembunyi=!!nilai(x.k);x.e.style.display=sembunyi&&!ubah?'none':'';x.e.style.opacity=sembunyi&&ubah?.4:'';
   if(ubah){const b=el('button',sembunyi?'Tampilkan':'Sembunyikan',x.e);b.className='alat';b.style.cssText='display:block;margin:6px auto;font-size:13px;cursor:pointer';b.onclick=e=>{e.preventDefault();e.stopPropagation();atur(x.k,sembunyi?null:'1')}}});
 }
+// ===== ATUR POSISI FOTO =====
+function potong(file,rasioAwal){return new Promise((selesai,gagal)=>{
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onerror=()=>{URL.revokeObjectURL(url);gagal(Error('Format foto tidak didukung.'))};
+ img.onload=()=>{
+  const D=el('dialog',null,document.body);el('h3','Atur foto',D);el('p','Geser foto dengan jari atau mouse, lalu atur zoom.',D);
+  const s=el('select',null,D);[['Sesuai tempat',rasioAwal],['Lebar 16:9',16/9],['Standar 4:3',4/3],['Persegi',1],['Tegak 3:4',3/4],['Asli',img.width/img.height]].forEach(([t,v])=>el('option',t,s).value=v);
+  const c=el('canvas',null,D);c.style.cssText='display:block;max-width:100%;max-height:50vh;margin:0 auto;touch-action:none;cursor:move;border:1px solid #ccc';
+  el('label','Zoom',D);const z=el('input',null,D);z.type='range';z.step=.01;
+  let x=0,y=0,lama;
+  const gambar=()=>{const k=Math.max(c.width/img.width,c.height/img.height)*z.value,w=img.width*k,h=img.height*k,bx=Math.abs(w-c.width)/2,by=Math.abs(h-c.height)/2;
+   x=Math.max(-bx,Math.min(bx,x));y=Math.max(-by,Math.min(by,y));
+   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,(c.width-w)/2+x,(c.height-h)/2+y,w,h)};
+  const reset=()=>{const r=+s.value;c.width=r>=1?1400:Math.round(1400*r);c.height=Math.round(c.width/r);
+   const a=c.width/img.width,b=c.height/img.height;z.min=Math.min(a,b)/Math.max(a,b);z.max=4;z.value=1;x=y=0;gambar()};
+  s.onchange=reset;z.oninput=gambar;
+  c.onpointerdown=e=>{lama=e;c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!lama)return;const k=c.width/c.clientWidth;x+=(e.clientX-lama.clientX)*k;y+=(e.clientY-lama.clientY)*k;lama=e;gambar()};
+  c.onpointerup=c.onpointercancel=()=>lama=null;
+  const tutup=v=>{URL.revokeObjectURL(url);D.remove();selesai(v)};
+  const ok=el('button','Pakai foto ini',D);ok.className='btn';ok.onclick=()=>c.toBlob(b=>tutup(new File([b],'foto.jpg',{type:'image/jpeg'})),'image/jpeg',.85);
+  el('button','Batal',D).onclick=()=>tutup(null);D.oncancel=()=>tutup(null);
+  D.showModal();reset();
+ };
+ img.src=url;
+})}
 if(db){muat();sesi()}
 </script></body></html>
