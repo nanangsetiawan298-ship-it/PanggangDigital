@@ -40,8 +40,8 @@ dialog{border:0;border-radius:18px;width:min(500px,94vw);padding:22px}dialog inp
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ISI TIGA BARIS INI (lihat PANDUAN.txt)
-const SUPABASE_URL='https://kaycbhvxeqxsmdopzykp.supabase.co';
-const SUPABASE_KEY='sb_publishable_-LgggOBLFj_9xlVRPS_23g_bJNQPqg0';
+const SUPABASE_URL='';
+const SUPABASE_KEY='';
 let WA='085865345493';
 
 const $=i=>document.getElementById(i);
@@ -71,6 +71,7 @@ function render(){
   if(admin){const b=el('button','+ Tambah konten',box);b.className='btn';b.onclick=()=>edit({bagian:box.dataset.s})}
  });
  $('auth').textContent=admin?'Keluar admin':'Masuk admin';
+ if(db)terap();
 }
 async function muat(){
  const a=await db.from('konten').select().order('created_at',{ascending:false});
@@ -104,5 +105,46 @@ async function sesi(){
  if(admin){const b=el('button','Atur nomor WhatsApp',$('auth').parentNode);b.id='setwa';b.className='btn';b.onclick=()=>form('Nomor WhatsApp pengelola',[['wa','Nomor','tel',WA]],async f=>{cek(await db.from('pengaturan').upsert({id:1,wa:f.wa.value}));WA=f.wa.value})}
 }
 $('auth').addEventListener('click',()=>{if(!admin)$('setwa')?.remove()});
+// ===== EDIT HALAMAN (tersimpan di tabel konten, bagian '_edit') =====
+const hitung={},kunci=(j,s)=>{const k=j+':'+s.replace(/\s+/g,' ').trim().slice(0,80);hitung[k]=(hitung[k]||0)+1;return k+'#'+hitung[k]};
+const blok=[...document.querySelectorAll('main .card,main .service,main .event,main .stat,main .quick a,main section,.stats')].map(e=>({e,k:kunci('h',e.textContent||e.id)}));
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+while(walker.nextNode()){const n=walker.currentNode;if(n.textContent.trim()&&!n.parentElement.closest('script,style,dialog,option,button,.dyn,.toast,#year'))nodes.push(n)}
+const teks=nodes.map(n=>{const e=document.createElement('span');e.textContent=n.textContent;e.style.whiteSpace='pre-line';n.replaceWith(e);return {e,k:kunci('t',n.textContent),asli:n.textContent}});
+const foto=[...document.querySelectorAll('main img')].map(e=>({e,k:kunci('i',e.alt),asli:e.getAttribute('src')}));
+let ubah=false;
+const nilai=k=>items.find(x=>x.bagian=='_edit'&&x.judul==k);
+async function atur(k,v){
+ const lama=nilai(k);
+ const r=v==null?(lama?await db.from('konten').delete().eq('id',lama.id):{}):lama?await db.from('konten').update({isi:v}).eq('id',lama.id):await db.from('konten').insert({bagian:'_edit',judul:k,isi:v});
+ if(r.error)return toast('Gagal menyimpan: '+r.error.message);
+ await muat();toast('Tersimpan.');
+}
+const pilih=document.createElement('input');pilih.type='file';pilih.accept='image/jpeg,image/png,image/webp';
+let target;
+pilih.onchange=async()=>{const f=pilih.files[0];if(!f)return;const p=Date.now()+'.'+f.name.split('.').pop();toast('Mengunggah…');
+ const r=await db.storage.from('media').upload(p,f);if(r.error)return toast('Gagal mengunggah: '+r.error.message);
+ await atur(target,db.storage.from('media').getPublicUrl(p).data.publicUrl);pilih.value=''};
+document.addEventListener('click',e=>{
+ if(!ubah||e.target.closest('dialog,#bar,.dyn,.alat,#auth,#menubtn,.links'))return;
+ const g=foto.find(x=>x.e==e.target);
+ if(g){e.preventDefault();target=g.k;pilih.click()}else if(e.target.closest('a,[contenteditable]'))e.preventDefault();
+},true);
+const bar=document.createElement('div');bar.id='bar';bar.style.cssText='position:fixed;right:14px;bottom:14px;z-index:40;display:none;gap:8px;flex-wrap:wrap;background:#fff;padding:10px;border-radius:16px;box-shadow:0 8px 30px #0004';document.body.append(bar);
+const tombol=(t,f)=>{const b=el('button',t,bar);b.className='btn';b.onclick=f;return b};
+const mode=tombol('Edit halaman',()=>{ubah=!ubah;terap();if(ubah)toast('Klik teks untuk mengubah, klik foto untuk mengganti.')});
+tombol('Kembalikan asli',async b=>{const t=b.target;if(t.textContent!='Yakin? Semua editan halaman hilang')return t.textContent='Yakin? Semua editan halaman hilang';const r=await db.from('konten').delete().eq('bagian','_edit');t.textContent='Kembalikan asli';if(r.error)return toast('Gagal.');location.reload()});
+tombol('Keluar',()=>$('auth').click());
+function terap(){
+ if(!admin)ubah=false;
+ bar.style.display=admin?'flex':'none';mode.textContent=ubah?'Selesai edit':'Edit halaman';
+ teks.forEach(x=>{const v=nilai(x.k)?.isi??x.asli;if(document.activeElement!=x.e)x.e.textContent=v;
+  x.e.contentEditable=ubah;x.e.style.outline=ubah?'1px dashed #c76b4b':'';
+  x.e.onblur=()=>{const b=x.e.innerText;if(ubah&&b!==v)atur(x.k,b)}});
+ foto.forEach(x=>{x.e.src=nilai(x.k)?.isi||x.asli;x.e.style.outline=ubah?'3px dashed #c76b4b':'';x.e.style.cursor=ubah?'pointer':''});
+ document.querySelectorAll('.alat').forEach(b=>b.remove());
+ blok.forEach(x=>{const sembunyi=!!nilai(x.k);x.e.style.display=sembunyi&&!ubah?'none':'';x.e.style.opacity=sembunyi&&ubah?.4:'';
+  if(ubah){const b=el('button',sembunyi?'Tampilkan':'Sembunyikan',x.e);b.className='alat';b.style.cssText='display:block;margin:6px auto;font-size:13px;cursor:pointer';b.onclick=e=>{e.preventDefault();e.stopPropagation();atur(x.k,sembunyi?null:'1')}}});
+}
 if(db){muat();sesi()}
 </script></body></html>
