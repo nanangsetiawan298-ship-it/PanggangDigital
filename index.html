@@ -35,7 +35,6 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 
-/* HEADER */
 .top-header {
   background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, #163d6e 100%);
   color: #fff;
@@ -85,7 +84,6 @@ button, input, select, textarea { font: inherit; }
 }
 .nav-inner a:hover, .nav-inner a.active { color: #fff; border-bottom-color: var(--amber); background: rgba(255,255,255,0.06); }
 
-/* ADMIN BAR & EDITABLE HIGHLIGHTS */
 .admin-bar { display: none; background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 10px 18px; font-size: 12.5px; color: #78350f; }
 body.admin-auth .admin-bar { display: block; }
 body.admin-auth [data-editable] { outline: 2px dashed #d97706; outline-offset: 2px; background: rgba(254, 243, 199, 0.35); border-radius: 4px; cursor: text; }
@@ -99,7 +97,6 @@ body.admin-auth #loginBtn { display: none; }
 .card-tools { display: none; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 body.admin-auth .card-tools { display: flex; }
 
-/* SLIDESHOW */
 .hero-slider { position: relative; width: 100%; height: 500px; overflow: hidden; background: #091a30; }
 .slides-track { display: flex; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
 .slide { min-width: 100%; height: 100%; position: relative; display: flex; align-items: flex-end; justify-content: center; }
@@ -178,7 +175,6 @@ body.admin-auth .card-tools { display: flex; }
 .btn { background: var(--blue); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .btn-amber { background: var(--amber); color: var(--navy-dark); }
 .btn-danger { background: #dc2626; color: #fff; }
-.btn-ghost { background: #e2e8f0; color: var(--ink); }
 .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
 .footer { background: var(--navy-dark); color: #cbd5e1; padding: 28px 18px 18px; margin-top: 32px; }
@@ -210,7 +206,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
 </head>
 <body>
 
-<!-- BAR ADMIN (HANYA TAMPIL SETELAH LOGIN) -->
 <div class="admin-bar" id="adminBar">
   <div style="max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <div>
@@ -219,8 +214,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-sm" onclick="openLinkEditor()">Edit Link/Peta/Warna</button>
-      <button class="btn btn-ghost btn-sm" onclick="exportJSON()">Ekspor JSON</button>
-      <label class="btn btn-ghost btn-sm" style="cursor:pointer">Impor JSON <input type="file" accept="application/json" onchange="importJSON(event)" style="display:none"></label>
       <button class="btn btn-amber btn-sm" onclick="resetAllData()">Reset Web</button>
       <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Log Out</button>
     </div>
@@ -242,8 +235,7 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
         <span>🔍</span>
       </div>
       <button class="btn btn-amber btn-sm" id="loginBtn" onclick="openLoginModal()">Mode Admin</button>
-      <button class="btn btn-danger btn-sm admin-only-btn" onclick="logoutAdmin()">Log Out</button>
-      <div class="clock-box" id="jamHeader">Kamis, 31 Des 2026<br>16:13:00 WIB</div>
+      <div class="clock-box" id="jamHeader">Kamis, 31 Des 2026<br>16:23:00 WIB</div>
     </div>
   </div>
   <nav class="nav-bar">
@@ -263,7 +255,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   </nav>
 </header>
 
-<!-- SLIDESHOW DINAMIS -->
 <section class="hero-slider" id="top">
   <div class="slides-track" id="slidesTrack"></div>
   <button class="slider-arrow prev" onclick="moveSlide(-1)" aria-label="Slide sebelumnya">‹</button>
@@ -289,7 +280,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     <div class="portal-grid" id="portalGrid"></div>
   </section>
 
-  <!-- BERITA / ARTIKEL DINAMIS -->
   <section class="section-card" id="berita">
     <h2 class="section-title">
       <div><span class="tag-num">07</span><span data-editable="berita_heading">Artikel &amp; Berita Terbaru</span></div>
@@ -304,7 +294,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     <div class="news-grid" id="newsGrid"></div>
   </section>
 
-  <!-- PROFIL & APARATUR -->
   <section class="section-card" id="profil">
     <h2 class="section-title"><div><span class="tag-num">01</span>Profil Padukuhan &amp; Aparatur</div></h2>
     <div class="aparatur-layout" style="margin-bottom:20px">
@@ -330,7 +319,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
   </section>
 
-  <!-- STATISTIK (ANGKA & PERSEN LINGKARAN OTOMATIS) -->
   <section class="stat-banner" id="statBanner">
     <div style="text-align:center">
       <div style="font-size:12px;letter-spacing:0.16em;color:#fde68a;font-weight:800" data-editable="stat_kicker">RUANG 08 · DATA AGREGAT</div>
@@ -350,7 +338,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
   </section>
 
-  <!-- GALERI DINAMIS -->
   <section class="section-card" id="galeri">
     <h2 class="section-title">
       <div><span class="tag-num">09</span>Galeri &amp; Dokumentasi</div>
@@ -363,7 +350,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
   </section>
 
-  <!-- 10 RUANG LAINNYA -->
   <section class="section-card" id="pemerintahan">
     <h2 class="section-title"><div><span class="tag-num">02</span>Pemerintahan dan Kelembagaan</div></h2>
     <div class="grid-3">
@@ -482,7 +468,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   <button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ke Atas">↑</button>
 </div>
 
-<!-- MODAL LOGIN -->
 <dialog id="loginModal">
   <form method="dialog" onsubmit="submitLogin(event)">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -499,7 +484,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   </form>
 </dialog>
 
-<!-- MODAL GANTI GAMBAR -->
 <dialog id="imgModal">
   <form method="dialog" onsubmit="saveImageEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -514,7 +498,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   </form>
 </dialog>
 
-<!-- MODAL PENGATURAN LINK, PETA & WARNA -->
 <dialog id="linkModal">
   <form method="dialog" onsubmit="saveSettingsEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -531,7 +514,6 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   </form>
 </dialog>
 
-<!-- MODAL LAYANAN WARGA -->
 <dialog id="modalForm">
   <form method="dialog" onsubmit="submitForm(event)">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -631,12 +613,10 @@ function updateJam() {
 }
 updateJam(); setInterval(updateJam, 1000);
 
-// Render Portals
 document.getElementById('portalGrid').innerHTML = PORTALS.map(([h,ic,lbl]) =>
   `<a href="${h}" class="portal-tile"><div class="portal-icon">${ic}</div><b>${lbl}</b></a>`
 ).join('');
 
-// Slideshow
 let slideIdx = 0;
 function renderSlides() {
   const track = document.getElementById('slidesTrack');
@@ -671,7 +651,6 @@ function removeCurrentSlide() {
   store.slides.splice(slideIdx, 1); slideIdx = 0; saveStore(); renderSlides();
 }
 
-// Berita
 let katAktif = 'all';
 function setKatBerita(k) { katAktif = k; renderNews(); }
 function filterBerita() { renderNews(); }
@@ -706,7 +685,6 @@ function addNews() {
 }
 function removeNews(i) { store.news.splice(i, 1); saveStore(); renderNews(); }
 
-// Staf
 function renderStaff() {
   document.getElementById('stafGrid').innerHTML = store.staff.map((s, i) => `
     <div class="staf-card">
@@ -720,7 +698,6 @@ function renderStaff() {
 function addStaff() { store.staff.push({ name: '[Nama Staf Baru]', role: 'Jabatan', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80' }); saveStore(); renderStaff(); }
 function removeStaff(i) { store.staff.splice(i, 1); saveStore(); renderStaff(); }
 
-// Galeri
 function renderGallery() {
   document.getElementById('galeriStrip').innerHTML = `
     <div><div style="font-size:28px;font-weight:900">📷 Galeri<br><span style="color:#fde047">FOTO</span></div><small style="color:#e0f2fe">Wilayah, Kegiatan &amp; Sejarah</small></div>
@@ -743,7 +720,6 @@ function editGalleryText(i) {
   store.gallery[i].title = t; store.gallery[i].desc = d; saveStore(); renderGallery();
 }
 
-// Statistik otomatis
 function syncStats() {
   const lk = Math.max(0, parseInt((document.getElementById('statLk').innerText || '0').replace(/\D/g,''), 10) || 0);
   const pr = Math.max(0, parseInt((document.getElementById('statPr').innerText || '0').replace(/\D/g,''), 10) || 0);
@@ -755,7 +731,6 @@ function syncStats() {
   document.getElementById('ringPr').style.background = `conic-gradient(#ec4899 0% ${100-pctLk}%, rgba(255,255,255,0.15) ${100-pctLk}% 100%)`;
 }
 
-// Gambar upload/URL
 let imgTarget = null;
 function handleImageClick(el, isEmblem = false) {
   if (!isAuthed()) return;
@@ -806,7 +781,6 @@ function applyImages() {
   });
 }
 
-// Pengaturan link, peta & warna
 function openLinkEditor() {
   document.getElementById('cfgMapUrl').value = store.settings.mapUrl;
   document.getElementById('cfgNavy').value = store.settings.navy;
@@ -828,7 +802,6 @@ function applySettings() {
   document.getElementById('petaMini').src = store.settings.mapUrl;
 }
 
-// Teks editable
 document.querySelectorAll('[data-editable]').forEach(el => {
   const k = el.dataset.editable;
   if (store.texts[k]) el.innerHTML = store.texts[k];
@@ -839,7 +812,6 @@ document.querySelectorAll('[data-editable]').forEach(el => {
   });
 });
 
-// Auth Admin
 async function sha256(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -895,25 +867,12 @@ async function submitLogin(e) {
 }
 function logoutAdmin() { sessionStorage.removeItem(SESSION_KEY); applyAuthState(); }
 
-function exportJSON() {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' }));
-  a.download = 'panggang-web-backup.json'; a.click();
-}
-function importJSON(e) {
-  const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { try { store = JSON.parse(r.result); saveStore(); location.reload(); } catch { alert('JSON tidak valid.'); } };
-  r.readAsText(f);
-}
 function resetAllData() { if (confirm('Reset semua perubahan web ke awal?')) { localStorage.removeItem(STORE_KEY); location.reload(); } }
 
-// Warga modal
 function openModal(j) { document.getElementById('modalTitle').textContent = j; document.getElementById('modalJenis').value = j; document.getElementById('modalForm').showModal(); }
 function openLB(t, d) { document.getElementById('lbTitle').textContent = t; document.getElementById('lbDesc').textContent = d; document.getElementById('lbModal').showModal(); }
 function submitForm(e) { e.preventDefault(); alert('Terkirim! No. Tiket: PG-' + Math.floor(1000 + Math.random()*9000)); document.getElementById('modalForm').close(); e.target.reset(); }
 
-// Init
 document.getElementById('statLk').textContent = store.stats.lk;
 document.getElementById('statPr').textContent = store.stats.pr;
 applySettings(); applyImages(); syncStats(); applyAuthState();
