@@ -35,6 +35,7 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 
+/* HEADER */
 .top-header {
   background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, #163d6e 100%);
   color: #fff;
@@ -58,8 +59,9 @@ button, input, select, textarea { font: inherit; }
   width: 48px; height: 48px; border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04);
   color: var(--navy-dark); font-weight: 900; font-size: 20px;
-  display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0;
+  display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0; overflow: hidden;
 }
+.emblem img { width: 100%; height: 100%; object-fit: cover; }
 .brand-title b { display: block; font-size: 16px; letter-spacing: 0.03em; font-weight: 800; }
 .brand-title small { display: block; font-size: 12px; color: #cbd5e1; }
 
@@ -83,14 +85,21 @@ button, input, select, textarea { font: inherit; }
 }
 .nav-inner a:hover, .nav-inner a.active { color: #fff; border-bottom-color: var(--amber); background: rgba(255,255,255,0.06); }
 
-/* ADMIN BAR: TANPA UNDUH JSON, HANYA INFO + LOG OUT */
-.admin-bar { display: none; background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 9px 18px; font-size: 12.5px; color: #78350f; }
+/* ADMIN BAR & EDITABLE HIGHLIGHTS */
+.admin-bar { display: none; background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 10px 18px; font-size: 12.5px; color: #78350f; }
 body.admin-auth .admin-bar { display: block; }
-body.admin-auth [data-editable] { outline: 2px dashed #d97706; outline-offset: 2px; background: rgba(254, 243, 199, 0.35); border-radius: 4px; }
-.admin-only-btn { display: none; }
+body.admin-auth [data-editable] { outline: 2px dashed #d97706; outline-offset: 2px; background: rgba(254, 243, 199, 0.35); border-radius: 4px; cursor: text; }
+body.admin-auth img[data-img-key], body.admin-auth .emblem[data-img-key] { cursor: pointer; position: relative; }
+body.admin-auth img[data-img-key]:hover { outline: 3px solid var(--amber); filter: brightness(0.85); }
+.admin-only-btn, .admin-only-inline { display: none; }
 body.admin-auth .admin-only-btn { display: inline-flex; }
+body.admin-auth .admin-only-inline { display: inline-block; }
 body.admin-auth #loginBtn { display: none; }
 
+.card-tools { display: none; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+body.admin-auth .card-tools { display: flex; }
+
+/* SLIDESHOW */
 .hero-slider { position: relative; width: 100%; height: 500px; overflow: hidden; background: #091a30; }
 .slides-track { display: flex; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
 .slide { min-width: 100%; height: 100%; position: relative; display: flex; align-items: flex-end; justify-content: center; }
@@ -132,11 +141,7 @@ body.admin-auth #loginBtn { display: none; }
 .news-date { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .news-card h3 { margin: 4px 0 6px; font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
 .news-card p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
-.news-meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 12px; }
-
-.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
-.pagination button { border: 1px solid var(--line); background: #fff; padding: 6px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-.pagination button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.news-meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
 
 .aparatur-layout { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
 .kades-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 14px; text-align: center; }
@@ -147,7 +152,7 @@ body.admin-auth #loginBtn { display: none; }
 .staf-card b { display: block; margin-top: 8px; font-size: 13.5px; color: var(--navy); }
 .staf-card small { color: var(--muted); font-size: 12px; }
 
-.stat-banner { background: linear-gradient(90deg, rgba(9,26,48,0.88), rgba(15,41,74,0.88)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80') center/cover; color: #fff; border-radius: 10px; padding: 34px 24px; margin-bottom: 24px; }
+.stat-banner { background: linear-gradient(90deg, rgba(9,26,48,0.88), rgba(15,41,74,0.88)), var(--stat-bg, url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80')) center/cover; color: #fff; border-radius: 10px; padding: 34px 24px; margin-bottom: 24px; }
 .ring-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 18px; }
 .ring { width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; position: relative; }
 .ring::before { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: rgba(9,26,48,0.92); }
@@ -173,6 +178,7 @@ body.admin-auth #loginBtn { display: none; }
 .btn { background: var(--blue); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .btn-amber { background: var(--amber); color: var(--navy-dark); }
 .btn-danger { background: #dc2626; color: #fff; }
+.btn-ghost { background: #e2e8f0; color: var(--ink); }
 .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
 .footer { background: var(--navy-dark); color: #cbd5e1; padding: 28px 18px 18px; margin-top: 32px; }
@@ -184,7 +190,7 @@ body.admin-auth #loginBtn { display: none; }
 .float-dock a, .float-dock button { width: 38px; height: 38px; border-radius: 8px; border: 0; background: #f1f5f9; color: var(--navy); font-size: 17px; display: grid; place-items: center; cursor: pointer; }
 .float-dock a:hover, .float-dock button:hover { background: var(--blue); color: #fff; }
 
-dialog { border: 0; border-radius: 12px; width: min(460px, 92vw); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+dialog { border: 0; border-radius: 12px; width: min(500px, 92vw); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
 dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; margin: 6px 0 12px; }
 .err-msg { color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; padding: 8px 12px; border-radius: 6px; font-size: 12.5px; margin-bottom: 10px; display: none; }
 
@@ -204,20 +210,30 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
 </head>
 <body>
 
+<!-- BAR ADMIN (HANYA TAMPIL SETELAH LOGIN) -->
 <div class="admin-bar" id="adminBar">
   <div style="max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <div><strong>Mode Admin Aktif:</strong> Login sebagai <span id="adminSessionLabel">admin@panggang.id</span>. Klik teks bergaris putus-putus untuk mengedit web (tersimpan otomatis).</div>
-    <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Log Out</button>
+    <div>
+      <strong>Mode Edit Penuh Aktif</strong> (<span id="adminSessionLabel">admin@panggang.id</span>):
+      Klik teks/angka untuk mengedit, klik <b>gambar</b> untuk ganti foto (upload/URL), atau gunakan tombol tambah/hapus.
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm" onclick="openLinkEditor()">Edit Link/Peta/Warna</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportJSON()">Ekspor JSON</button>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">Impor JSON <input type="file" accept="application/json" onchange="importJSON(event)" style="display:none"></label>
+      <button class="btn btn-amber btn-sm" onclick="resetAllData()">Reset Web</button>
+      <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Log Out</button>
+    </div>
   </div>
 </div>
 
 <header class="top-header">
   <div class="header-top">
     <div class="brand-wrap">
-      <div class="emblem">P</div>
+      <div class="emblem" data-img-key="logo_emblem" onclick="handleImageClick(this, true)" title="Klik untuk ganti logo">P</div>
       <div class="brand-title">
-        <b>PADUKUHAN PANGGANG</b>
-        <small>Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo</small>
+        <b data-editable="site_title">PADUKUHAN PANGGANG</b>
+        <small data-editable="site_subtitle">Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo</small>
       </div>
     </div>
     <div class="header-right">
@@ -227,7 +243,7 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
       </div>
       <button class="btn btn-amber btn-sm" id="loginBtn" onclick="openLoginModal()">Mode Admin</button>
       <button class="btn btn-danger btn-sm admin-only-btn" onclick="logoutAdmin()">Log Out</button>
-      <div class="clock-box" id="jamHeader">Kamis, 31 Des 2026<br>15:11:00 WIB</div>
+      <div class="clock-box" id="jamHeader">Kamis, 31 Des 2026<br>16:13:00 WIB</div>
     </div>
   </div>
   <nav class="nav-bar">
@@ -247,43 +263,20 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   </nav>
 </header>
 
+<!-- SLIDESHOW DINAMIS -->
 <section class="hero-slider" id="top">
-  <div class="slides-track" id="slidesTrack">
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1600&q=80" alt="Slide 1">
-      <div class="slide-overlay">
-        <span class="slide-tag">Berita Utama · Slideshow 1/3</span>
-        <h1 data-editable="slide_1_title">Pelayanan Administrasi &amp; Transparansi Padukuhan Panggang</h1>
-        <p data-editable="slide_1_desc">Akses informasi profil wilayah, kelembagaan, surat pengantar, dan pengaduan warga Kalurahan Bumirejo secara terpadu.</p>
-        <a href="#layanan" class="slide-btn">Buka Layanan Mandiri →</a>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80" alt="Slide 2">
-      <div class="slide-overlay">
-        <span class="slide-tag">Potensi Lokal · Slideshow 2/3</span>
-        <h1 data-editable="slide_2_title">Panen Raya &amp; Penguatan UMKM Warga Panggang</h1>
-        <p data-editable="slide_2_desc">Direktori produk unggulan, warung lokal, jasa pertukangan, dan katering warga siap dipromosikan langsung.</p>
-        <a href="#umkm" class="slide-btn">Lihat Direktori UMKM →</a>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80" alt="Slide 3">
-      <div class="slide-overlay">
-        <span class="slide-tag">Agenda Warga · Slideshow 3/3</span>
-        <h1 data-editable="slide_3_title">Musyawarah RT/RW, Kerja Bakti &amp; Jejaring Perantau</h1>
-        <p data-editable="slide_3_desc">Satukan langkah warga di kampung halaman dan perantauan untuk pembangunan Padukuhan Panggang.</p>
-        <a href="#perantau" class="slide-btn">Ruang Warga &amp; Perantau →</a>
-      </div>
-    </div>
-  </div>
+  <div class="slides-track" id="slidesTrack"></div>
   <button class="slider-arrow prev" onclick="moveSlide(-1)" aria-label="Slide sebelumnya">‹</button>
   <button class="slider-arrow next" onclick="moveSlide(1)" aria-label="Slide berikutnya">›</button>
   <div class="slider-dots" id="sliderDots"></div>
+  <div class="admin-only-btn" style="position:absolute;top:14px;right:14px;z-index:10;gap:6px">
+    <button class="btn btn-amber btn-sm" onclick="addSlide()">+ Slide</button>
+    <button class="btn btn-danger btn-sm" onclick="removeCurrentSlide()">Hapus Slide</button>
+  </div>
 </section>
 
 <div class="sekilas-bar">
-  <div class="sekilas-label">Sekilas Info</div>
+  <div class="sekilas-label" data-editable="sekilas_label">Sekilas Info</div>
   <div class="sekilas-marquee">
     <div class="sekilas-text" data-editable="sekilas_info">
       Selamat datang di Website Resmi Padukuhan Panggang, Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo • Jadwal Posyandu &amp; Kerja Bakti rutin setiap bulan.
@@ -293,103 +286,41 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
 
 <main class="container">
   <section class="section-card">
-    <div class="portal-grid">
-      <a href="#pemerintahan" class="portal-tile"><div class="portal-icon">🏛️</div><b>Pemerintah &amp; RT/RW</b></a>
-      <a href="#profil" class="portal-tile"><div class="portal-icon">👥</div><b>Struktur &amp; SOTK</b></a>
-      <a href="#layanan" class="portal-tile"><div class="portal-icon">📄</div><b>Layanan Mandiri</b></a>
-      <a href="#statistik" class="portal-tile"><div class="portal-icon">📊</div><b>Statistik Penduduk</b></a>
-      <a href="#statistik" class="portal-tile"><div class="portal-icon">🗺️</div><b>Populasi Wilayah</b></a>
-      <a href="#berita" class="portal-tile"><div class="portal-icon">🎯</div><b>Program &amp; SDGs</b></a>
-      <a href="#umkm" class="portal-tile"><div class="portal-icon">🛒</div><b>Lapak / UMKM</b></a>
-      <a href="#berita" class="portal-tile"><div class="portal-icon">🗂️</div><b>Arsip Artikel</b></a>
-      <a href="#fasilitas" class="portal-tile"><div class="portal-icon">📍</div><b>Peta Wilayah</b></a>
-      <a href="#galeri" class="portal-tile"><div class="portal-icon">📷</div><b>Galeri Foto</b></a>
-      <a href="#berita" class="portal-tile"><div class="portal-icon">🏗️</div><b>Pembangunan</b></a>
-      <a href="#budaya" class="portal-tile"><div class="portal-icon">🎭</div><b>Budaya &amp; Sejarah</b></a>
-      <a href="#layanan" class="portal-tile"><div class="portal-icon">📋</div><b>Syarat &amp; Bansos</b></a>
-      <a href="#pemerintahan" class="portal-tile"><div class="portal-icon">⚖️</div><b>Kelembagaan</b></a>
-      <a href="#layanan" class="portal-tile"><div class="portal-icon">📢</div><b>Pengaduan</b></a>
-      <a href="#perantau" class="portal-tile"><div class="portal-icon">🌏</div><b>Warga &amp; Perantau</b></a>
-    </div>
+    <div class="portal-grid" id="portalGrid"></div>
   </section>
 
+  <!-- BERITA / ARTIKEL DINAMIS -->
   <section class="section-card" id="berita">
     <h2 class="section-title">
-      <div><span class="tag-num">07</span>Artikel &amp; Berita Terbaru</div>
+      <div><span class="tag-num">07</span><span data-editable="berita_heading">Artikel &amp; Berita Terbaru</span></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn btn-sm" onclick="setKatBerita('all')">Semua</button>
         <button class="btn btn-sm" onclick="setKatBerita('Kerja Bakti')">Kerja Bakti</button>
         <button class="btn btn-sm" onclick="setKatBerita('Pembangunan')">Pembangunan</button>
         <button class="btn btn-sm" onclick="setKatBerita('Lomba')">Lomba &amp; Hari Besar</button>
+        <button class="btn btn-amber btn-sm admin-only-btn" onclick="addNews()">+ Tambah Berita</button>
       </div>
     </h2>
-    <div class="news-grid" id="newsGrid">
-      <article class="news-card" data-kat="Kerja Bakti">
-        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" alt="Berita 1">
-        <div class="news-body">
-          <div>
-            <div class="news-date">📅 31 Desember 2026 · Kerja Bakti</div>
-            <h3 data-editable="b1_title">[Judul Kabar / Kerja Bakti Terbaru Panggang]</h3>
-            <p data-editable="b1_desc">[Admin: Isi kabar terbaru padukuhan, agenda kerja bakti, atau pengumuman penting warga].</p>
-          </div>
-          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
-        </div>
-      </article>
-      <article class="news-card" data-kat="Pembangunan">
-        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Berita 2">
-        <div class="news-body">
-          <div>
-            <div class="news-date">📅 30 Desember 2026 · Pembangunan</div>
-            <h3 data-editable="b2_title">[Laporan Kegiatan Pembangunan &amp; Infrastruktur]</h3>
-            <p data-editable="b2_desc">[Admin: Isi progres cor blok jalan, lampu penerangan, atau fasilitas umum padukuhan].</p>
-          </div>
-          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
-        </div>
-      </article>
-      <article class="news-card" data-kat="Lomba">
-        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Berita 3">
-        <div class="news-body">
-          <div>
-            <div class="news-date">📅 29 Desember 2026 · Lomba</div>
-            <h3 data-editable="b3_title">[Informasi Lomba, Kegiatan Warga &amp; Hari Besar]</h3>
-            <p data-editable="b3_desc">[Admin: Isi dokumentasi acara, peringatan hari besar, atau lomba antar-RT Panggang].</p>
-          </div>
-          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
-        </div>
-      </article>
-      <article class="news-card" data-kat="Kerja Bakti">
-        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80" alt="Berita 4">
-        <div class="news-body">
-          <div>
-            <div class="news-date">📅 28 Desember 2026 · Kegiatan Warga</div>
-            <h3 data-editable="b4_title">[Posyandu, Kelompok Tani &amp; Pengumuman Resmi]</h3>
-            <p data-editable="b4_desc">[Admin: Isi jadwal posyandu, pertemuan kelompok tani, atau pengumuman kalurahan].</p>
-          </div>
-          <div class="news-meta"><span>👁️ 0 Kali</span><span>💬 0</span><span>✍️ Admin Panggang</span></div>
-        </div>
-      </article>
-    </div>
-    <div class="pagination"><button class="active">1</button><button>2</button><button>3</button><button>»</button></div>
+    <div class="news-grid" id="newsGrid"></div>
   </section>
 
+  <!-- PROFIL & APARATUR -->
   <section class="section-card" id="profil">
     <h2 class="section-title"><div><span class="tag-num">01</span>Profil Padukuhan &amp; Aparatur</div></h2>
     <div class="aparatur-layout" style="margin-bottom:20px">
       <div class="kades-box">
-        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Foto Dukuh">
+        <img id="img_dukuh" data-img-key="img_dukuh" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Foto Dukuh" onclick="handleImageClick(this)">
         <b style="color:var(--navy)" data-editable="nama_dukuh">[NAMA DUKUH PANGGANG]</b>
-        <div style="font-size:12.5px;color:var(--blue);font-weight:700">Dukuh Padukuhan Panggang</div>
+        <div style="font-size:12.5px;color:var(--blue);font-weight:700" data-editable="jabatan_dukuh">Dukuh Padukuhan Panggang</div>
         <p style="font-size:12.5px;color:var(--muted)" data-editable="sambutan_dukuh">"Selamat datang di Portal Padukuhan Panggang, Bumirejo, Lendah."</p>
         <div style="text-align:left;font-size:12px;border-top:1px solid var(--line);padding-top:8px" data-editable="identitas_wilayah">
           <b>Identitas Wilayah:</b><br>RT / RW: [8 RT / 4 RW]<br>Jumlah KK: [385 KK]<br>Kalurahan: Bumirejo · Lendah
         </div>
       </div>
       <div>
-        <div class="staf-grid" data-editable="staf_grid">
-          <div class="staf-card"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Nama Perangkat]</b><small>Sekretaris / Admin</small></div>
-          <div class="staf-card"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Nama Koordinator]</b><small>Pembangunan</small></div>
-          <div class="staf-card"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Nama Ketua PKK]</b><small>Ketua PKK</small></div>
-          <div class="staf-card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Staf"><b>[Ketua Karang Taruna]</b><small>Pemuda / Sosial</small></div>
+        <div class="staf-grid" id="stafGrid"></div>
+        <div class="admin-only-btn" style="margin-top:10px;gap:6px">
+          <button class="btn btn-amber btn-sm" onclick="addStaff()">+ Tambah Staf</button>
         </div>
         <div class="grid-2" style="margin-top:16px">
           <div class="box"><h4>Sejarah, Asal-Usul &amp; Makna Nama Panggang</h4><p data-editable="profil_sejarah">[Admin: Isi sejarah berdirinya Panggang, cerita asal-usul, dan makna nama Panggang].</p></div>
@@ -399,16 +330,17 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
   </section>
 
-  <section class="stat-banner" id="statistik">
+  <!-- STATISTIK (ANGKA & PERSEN LINGKARAN OTOMATIS) -->
+  <section class="stat-banner" id="statBanner">
     <div style="text-align:center">
-      <div style="font-size:12px;letter-spacing:0.16em;color:#fde68a;font-weight:800">RUANG 08 · DATA AGREGAT</div>
-      <h2 style="margin:4px 0;font-size:32px;font-weight:900">STATISTIK PENDUDUK PADUKUHAN PANGGANG</h2>
-      <div style="font-size:14px;color:#cbd5e1">Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo</div>
+      <div style="font-size:12px;letter-spacing:0.16em;color:#fde68a;font-weight:800" data-editable="stat_kicker">RUANG 08 · DATA AGREGAT</div>
+      <h2 style="margin:4px 0;font-size:32px;font-weight:900" data-editable="stat_title">STATISTIK PENDUDUK PADUKUHAN PANGGANG</h2>
+      <div style="font-size:14px;color:#cbd5e1" data-editable="stat_sub">Kalurahan Bumirejo, Kapanewon Lendah, Kabupaten Kulon Progo</div>
     </div>
     <div class="ring-grid">
-      <div class="ring" style="background:conic-gradient(#06b6d4 0% 49%, rgba(255,255,255,0.15) 49% 100%)"><div class="ring-content"><b data-editable="stat_lk">612</b><span>Laki-laki</span></div></div>
-      <div class="ring" style="background:conic-gradient(#ec4899 0% 51%, rgba(255,255,255,0.15) 51% 100%)"><div class="ring-content"><b data-editable="stat_pr">628</b><span>Perempuan</span></div></div>
-      <div class="ring" style="background:conic-gradient(#22c55e 0% 100%)"><div class="ring-content"><b data-editable="stat_tot">1.240</b><span>TOTAL JIWA</span></div></div>
+      <div class="ring" id="ringLk"><div class="ring-content"><b id="statLk" contenteditable="false" oninput="syncStats()">612</b><span>Laki-laki</span></div></div>
+      <div class="ring" id="ringPr"><div class="ring-content"><b id="statPr" contenteditable="false" oninput="syncStats()">628</b><span>Perempuan</span></div></div>
+      <div class="ring" style="background:conic-gradient(#22c55e 0% 100%)"><div class="ring-content"><b id="statTot">1.240</b><span>TOTAL JIWA</span></div></div>
     </div>
     <div class="grid-4" style="margin-top:26px;color:#0f172a">
       <div class="box" data-editable="stat_usia"><h4>Kelompok Usia</h4><p>0–17 Th: [298]<br>18–59 Th: [719]<br>60+ Th: [223]</p></div>
@@ -418,21 +350,20 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
   </section>
 
+  <!-- GALERI DINAMIS -->
   <section class="section-card" id="galeri">
-    <h2 class="section-title"><div><span class="tag-num">09</span>Galeri &amp; Dokumentasi</div></h2>
-    <div class="galeri-strip">
-      <div><div style="font-size:28px;font-weight:900">📷 Galeri<br><span style="color:#fde047">FOTO</span></div><small style="color:#e0f2fe">Wilayah, Kegiatan, Pembangunan &amp; Sejarah</small></div>
-      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Foto Wilayah" onclick="openLB('Foto Wilayah Panggang','[Admin: Keterangan foto wilayah]')">
-      <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" alt="Foto Kegiatan" onclick="openLB('Dokumentasi Kegiatan','[Admin: Keterangan foto kegiatan]')">
-      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Foto Pembangunan" onclick="openLB('Dokumentasi Pembangunan','[Admin: Keterangan pembangunan]')">
-      <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80" alt="Foto Sejarah Tempo Dulu" onclick="openLB('Foto Sejarah Tempo Dulu','[Admin: Arsip sejarah Panggang]')">
-    </div>
+    <h2 class="section-title">
+      <div><span class="tag-num">09</span>Galeri &amp; Dokumentasi</div>
+      <button class="btn btn-amber btn-sm admin-only-btn" onclick="addGallery()">+ Tambah Foto Galeri</button>
+    </h2>
+    <div class="galeri-strip" id="galeriStrip"></div>
     <div class="grid-2" style="margin-top:16px">
       <div class="box" data-editable="vid_profil"><h4>🎬 Video Profil Padukuhan</h4><p>[Admin: Tempelkan link/embed YouTube Video Profil Padukuhan Panggang].</p></div>
       <div class="box" data-editable="vid_wawancara"><h4>🎙️ Video Wawancara Tokoh Masyarakat</h4><p>[Admin: Tempelkan link/embed YouTube wawancara tokoh &amp; sesepuh Panggang].</p></div>
     </div>
   </section>
 
+  <!-- 10 RUANG LAINNYA -->
   <section class="section-card" id="pemerintahan">
     <h2 class="section-title"><div><span class="tag-num">02</span>Pemerintahan dan Kelembagaan</div></h2>
     <div class="grid-3">
@@ -468,18 +399,18 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
       <div class="box"><h4>Lapangan &amp; Sekolah</h4><p>[Lapangan olahraga &amp; PAUD/SD]</p></div>
       <div class="box"><h4>Pos Ronda</h4><p>[8 Pos Ronda RT 01–08]</p></div>
     </div>
-    <iframe title="Peta Wilayah Panggang" loading="lazy" style="border:0;width:100%;height:280px;border-radius:8px" src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik"></iframe>
+    <iframe id="petaUtama" title="Peta Wilayah Panggang" loading="lazy" style="border:0;width:100%;height:280px;border-radius:8px" src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik"></iframe>
   </section>
 
   <section class="section-card" id="layanan">
     <h2 class="section-title"><div><span class="tag-num">03</span>Layanan Masyarakat &amp; Aspirasi</div></h2>
     <div class="banner-split" style="margin-bottom:14px">
       <div class="info-banner">
-        <div><h3 style="margin:0;color:var(--navy)">LAYANAN MANDIRI</h3><small style="color:var(--muted)">Surat Pengantar, Domisili, SKU, Syarat &amp; Info Bansos</small></div>
+        <div><h3 style="margin:0;color:var(--navy)" data-editable="lay_title">LAYANAN MANDIRI</h3><small style="color:var(--muted)" data-editable="lay_desc">Surat Pengantar, Domisili, SKU, Syarat &amp; Info Bansos</small></div>
         <button class="btn" onclick="openModal('Permohonan Surat Pengantar')">AJUKAN</button>
       </div>
       <div class="info-banner">
-        <div><h3 style="margin:0;color:var(--navy)">KONTAK DUKUH &amp; ADUAN</h3><small style="color:var(--muted)" data-editable="kontak_dukuh">WA Dukuh: [0812-XXXX-XXXX] · Pengaduan Warga</small></div>
+        <div><h3 style="margin:0;color:var(--navy)" data-editable="adu_title">KONTAK DUKUH &amp; ADUAN</h3><small style="color:var(--muted)" data-editable="kontak_dukuh">WA Dukuh: [0812-XXXX-XXXX] · Pengaduan Warga</small></div>
         <button class="btn btn-amber" onclick="openModal('Pengaduan & Aspirasi Warga')">LAPOR</button>
       </div>
     </div>
@@ -498,11 +429,11 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   <section class="three-col">
     <div class="section-card" style="margin:0">
       <h3 style="margin:0 0 10px;color:var(--navy)">Peta Wilayah</h3>
-      <iframe title="Peta Mini" loading="lazy" style="border:0;width:100%;height:190px;border-radius:6px" src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik"></iframe>
+      <iframe id="petaMini" title="Peta Mini" loading="lazy" style="border:0;width:100%;height:190px;border-radius:6px" src="https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&amp;layer=mapnik"></iframe>
     </div>
     <div class="section-card" style="margin:0">
       <h3 style="margin:0 0 10px;color:var(--navy)">Menu Kategori</h3>
-      <ul class="mini-list">
+      <ul class="mini-list" data-editable="menu_kat">
         <li><a href="#profil">▸ Profil &amp; Sejarah Panggang</a></li>
         <li><a href="#pemerintahan">▸ Pemerintahan &amp; RT/RW</a></li>
         <li><a href="#layanan">▸ Layanan &amp; Bansos</a></li>
@@ -512,7 +443,7 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
     <div class="section-card" style="margin:0">
       <h3 style="margin:0 0 10px;color:var(--navy)">Arsip Ruang</h3>
-      <ul class="mini-list">
+      <ul class="mini-list" data-editable="menu_arsip">
         <li><a href="#fasilitas">▸ Fasilitas Umum</a></li>
         <li><a href="#berita">▸ Berita &amp; Kegiatan</a></li>
         <li><a href="#statistik">▸ Data &amp; Statistik</a></li>
@@ -527,7 +458,7 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   <div class="footer-inner">
     <div>
       <h4 style="color:#fde047;margin:0 0 8px">Jam Kerja Pelayanan</h4>
-      <table class="jam-tbl">
+      <table class="jam-tbl" data-editable="jam_kerja_tbl">
         <tr><td>Senin – Kamis</td><td>08:00</td><td>15:00</td></tr>
         <tr><td>Jum'at</td><td>08:00</td><td>11:30</td></tr>
         <tr><td>Sabtu</td><td>08:00</td><td>13:00</td></tr>
@@ -535,12 +466,12 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
     </div>
     <div style="text-align:center">
       <div class="emblem" style="margin:0 auto 8px">P</div>
-      <b style="color:#fff">Padukuhan Panggang</b><br>
-      <small>Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo</small>
+      <b style="color:#fff" data-editable="footer_title">Padukuhan Panggang</b><br>
+      <small data-editable="footer_sub">Kalurahan Bumirejo, Kapanewon Lendah, Kulon Progo</small>
     </div>
     <div>
       <h4 style="color:#fde047;margin:0 0 8px">Kontak &amp; Sekretariat</h4>
-      <small>Balai Padukuhan Panggang, Bumirejo, Lendah, Kulon Progo, DIY 55663</small>
+      <small data-editable="footer_alamat">Balai Padukuhan Panggang, Bumirejo, Lendah, Kulon Progo, DIY 55663</small>
     </div>
   </div>
 </footer>
@@ -551,14 +482,14 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   <button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ke Atas">↑</button>
 </div>
 
-<!-- MODAL LOGIN EMAIL & PASSWORD -->
+<!-- MODAL LOGIN -->
 <dialog id="loginModal">
   <form method="dialog" onsubmit="submitLogin(event)">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h3 style="margin:0;color:var(--navy)">Login Mode Admin</h3>
       <button type="button" onclick="document.getElementById('loginModal').close()" style="border:0;background:none;font-size:18px;cursor:pointer">✕</button>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px">Masuk dengan email dan password admin untuk mengedit web.</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px">Masuk dengan email dan password admin untuk mengedit seluruh web.</p>
     <div class="err-msg" id="loginErr"></div>
     <label style="font-size:12.5px;font-weight:700">Email Admin</label>
     <input type="email" id="loginEmail" autocomplete="email" placeholder="admin@panggang.id" required>
@@ -568,6 +499,39 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
   </form>
 </dialog>
 
+<!-- MODAL GANTI GAMBAR -->
+<dialog id="imgModal">
+  <form method="dialog" onsubmit="saveImageEdit(event)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0;color:var(--navy)">Ganti Gambar</h3>
+      <button type="button" onclick="document.getElementById('imgModal').close()" style="border:0;background:none;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <label style="font-size:12.5px;font-weight:700">Upload Foto dari Perangkat (otomatis dikompres)</label>
+    <input type="file" id="imgFileInput" accept="image/*" onchange="previewUploadedImage(event)">
+    <label style="font-size:12.5px;font-weight:700">Atau Tempel URL Gambar</label>
+    <input type="url" id="imgUrlInput" placeholder="https://...">
+    <button type="submit" class="btn">Simpan Gambar</button>
+  </form>
+</dialog>
+
+<!-- MODAL PENGATURAN LINK, PETA & WARNA -->
+<dialog id="linkModal">
+  <form method="dialog" onsubmit="saveSettingsEdit(event)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0;color:var(--navy)">Pengaturan Link, Peta &amp; Warna</h3>
+      <button type="button" onclick="document.getElementById('linkModal').close()" style="border:0;background:none;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <label style="font-size:12.5px;font-weight:700">URL Embed Peta (OpenStreetMap / Google Maps)</label>
+    <input type="url" id="cfgMapUrl">
+    <label style="font-size:12.5px;font-weight:700">Warna Utama Header (Navy)</label>
+    <input type="color" id="cfgNavy" value="#0f294a" style="height:42px;padding:2px">
+    <label style="font-size:12.5px;font-weight:700">Warna Aksen (Amber)</label>
+    <input type="color" id="cfgAmber" value="#f59e0b" style="height:42px;padding:2px">
+    <button type="submit" class="btn">Terapkan</button>
+  </form>
+</dialog>
+
+<!-- MODAL LAYANAN WARGA -->
 <dialog id="modalForm">
   <form method="dialog" onsubmit="submitForm(event)">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -591,6 +555,74 @@ dialog input, dialog select, dialog textarea { width: 100%; padding: 9px 12px; b
 </dialog>
 
 <script>
+const STORE_KEY = 'panggang_full_cms_v1';
+const CRED_KEY = 'panggang_admin_email_cred_v1';
+const LOCK_KEY = 'panggang_admin_lock_v1';
+const SESSION_KEY = 'panggang_admin_session_v1';
+const DEFAULT_EMAIL = 'admin@panggang.id';
+const DEFAULT_PASS_PLAIN = 'Panggang#2026';
+
+const DEFAULT_STORE = {
+  texts: {},
+  images: {
+    img_dukuh: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80'
+  },
+  slides: [
+    { tag: 'Berita Utama · Slideshow 1/3', title: 'Pelayanan Administrasi & Transparansi Padukuhan Panggang', desc: 'Akses informasi profil wilayah, kelembagaan, surat pengantar, dan pengaduan warga Kalurahan Bumirejo secara terpadu.', btn: 'Buka Layanan Mandiri →', href: '#layanan', img: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1600&q=80' },
+    { tag: 'Potensi Lokal · Slideshow 2/3', title: 'Panen Raya & Penguatan UMKM Warga Panggang', desc: 'Direktori produk unggulan, warung lokal, jasa pertukangan, dan katering warga siap dipromosikan langsung.', btn: 'Lihat Direktori UMKM →', href: '#umkm', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80' },
+    { tag: 'Agenda Warga · Slideshow 3/3', title: 'Musyawarah RT/RW, Kerja Bakti & Jejaring Perantau', desc: 'Satukan langkah warga di kampung halaman dan perantauan untuk pembangunan Padukuhan Panggang.', btn: 'Ruang Warga & Perantau →', href: '#perantau', img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80' }
+  ],
+  news: [
+    { date: '31 Desember 2026', kat: 'Kerja Bakti', title: '[Judul Kabar / Kerja Bakti Terbaru Panggang]', desc: '[Admin: Isi kabar terbaru padukuhan, agenda kerja bakti, atau pengumuman penting warga].', author: 'Admin Panggang', img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80' },
+    { date: '30 Desember 2026', kat: 'Pembangunan', title: '[Laporan Kegiatan Pembangunan & Infrastruktur]', desc: '[Admin: Isi progres cor blok jalan, lampu penerangan, atau fasilitas umum padukuhan].', author: 'Admin Panggang', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80' },
+    { date: '29 Desember 2026', kat: 'Lomba', title: '[Informasi Lomba, Kegiatan Warga & Hari Besar]', desc: '[Admin: Isi dokumentasi acara, peringatan hari besar, atau lomba antar-RT Panggang].', author: 'Admin Panggang', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80' },
+    { date: '28 Desember 2026', kat: 'Kerja Bakti', title: '[Posyandu, Kelompok Tani & Pengumuman Resmi]', desc: '[Admin: Isi jadwal posyandu, pertemuan kelompok tani, atau pengumuman kalurahan].', author: 'Admin Panggang', img: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80' }
+  ],
+  staff: [
+    { name: '[Nama Perangkat]', role: 'Sekretaris / Admin', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80' },
+    { name: '[Nama Koordinator]', role: 'Pembangunan', img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80' },
+    { name: '[Nama Ketua PKK]', role: 'Ketua PKK', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80' },
+    { name: '[Ketua Karang Taruna]', role: 'Pemuda / Sosial', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80' }
+  ],
+  gallery: [
+    { title: 'Foto Wilayah Panggang', desc: '[Admin: Keterangan foto wilayah]', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80' },
+    { title: 'Dokumentasi Kegiatan', desc: '[Admin: Keterangan foto kegiatan]', img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80' },
+    { title: 'Dokumentasi Pembangunan', desc: '[Admin: Keterangan pembangunan]', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80' },
+    { title: 'Foto Sejarah Tempo Dulu', desc: '[Admin: Arsip sejarah Panggang]', img: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80' }
+  ],
+  stats: { lk: 612, pr: 628 },
+  settings: {
+    mapUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=110.185%2C-7.955%2C110.235%2C-7.915&layer=mapnik',
+    navy: '#0f294a',
+    amber: '#f59e0b'
+  }
+};
+
+const PORTALS = [
+  ['#pemerintahan','🏛️','Pemerintah & RT/RW'],['#profil','👥','Struktur & SOTK'],['#layanan','📄','Layanan Mandiri'],['#statistik','📊','Statistik Penduduk'],
+  ['#statistik','🗺️','Populasi Wilayah'],['#berita','🎯','Program & SDGs'],['#umkm','🛒','Lapak / UMKM'],['#berita','🗂️','Arsip Artikel'],
+  ['#fasilitas','📍','Peta Wilayah'],['#galeri','📷','Galeri Foto'],['#berita','🏗️','Pembangunan'],['#budaya','🎭','Budaya & Sejarah'],
+  ['#layanan','📋','Syarat & Bansos'],['#pemerintahan','⚖️','Kelembagaan'],['#layanan','📢','Pengaduan'],['#perantau','🌏','Warga & Perantau']
+];
+
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    return {
+      texts: { ...DEFAULT_STORE.texts, ...(raw?.texts || {}) },
+      images: { ...DEFAULT_STORE.images, ...(raw?.images || {}) },
+      slides: Array.isArray(raw?.slides) && raw.slides.length ? raw.slides : structuredClone(DEFAULT_STORE.slides),
+      news: Array.isArray(raw?.news) ? raw.news : structuredClone(DEFAULT_STORE.news),
+      staff: Array.isArray(raw?.staff) ? raw.staff : structuredClone(DEFAULT_STORE.staff),
+      gallery: Array.isArray(raw?.gallery) ? raw.gallery : structuredClone(DEFAULT_STORE.gallery),
+      stats: { ...DEFAULT_STORE.stats, ...(raw?.stats || {}) },
+      settings: { ...DEFAULT_STORE.settings, ...(raw?.settings || {}) }
+    };
+  } catch { return structuredClone(DEFAULT_STORE); }
+}
+let store = loadStore();
+function saveStore() { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+
 function updateJam() {
   const d = new Date();
   document.getElementById('jamHeader').innerHTML =
@@ -599,64 +631,219 @@ function updateJam() {
 }
 updateJam(); setInterval(updateJam, 1000);
 
+// Render Portals
+document.getElementById('portalGrid').innerHTML = PORTALS.map(([h,ic,lbl]) =>
+  `<a href="${h}" class="portal-tile"><div class="portal-icon">${ic}</div><b>${lbl}</b></a>`
+).join('');
+
+// Slideshow
 let slideIdx = 0;
-const track = document.getElementById('slidesTrack');
-const dotsWrap = document.getElementById('sliderDots');
-const totalSlides = track.children.length;
-for (let i = 0; i < totalSlides; i++) {
-  const b = document.createElement('button');
-  b.className = i === 0 ? 'active' : '';
-  b.onclick = () => goSlide(i);
-  dotsWrap.appendChild(b);
+function renderSlides() {
+  const track = document.getElementById('slidesTrack');
+  track.innerHTML = store.slides.map((s, i) => `
+    <div class="slide">
+      <img src="${s.img}" alt="Slide ${i+1}" onclick="if(isAuthed()) editSlideImage(${i})">
+      <div class="slide-overlay">
+        <span class="slide-tag" contenteditable="${isAuthed()}" oninput="store.slides[${i}].tag=this.innerText;saveStore()">${s.tag}</span>
+        <h1 contenteditable="${isAuthed()}" oninput="store.slides[${i}].title=this.innerText;saveStore()">${s.title}</h1>
+        <p contenteditable="${isAuthed()}" oninput="store.slides[${i}].desc=this.innerText;saveStore()">${s.desc}</p>
+        <a href="${s.href}" class="slide-btn">${s.btn}</a>
+      </div>
+    </div>
+  `).join('');
+  const dots = document.getElementById('sliderDots');
+  dots.innerHTML = store.slides.map((_, i) => `<button class="${i===slideIdx?'active':''}" onclick="goSlide(${i})"></button>`).join('');
+  goSlide(Math.min(slideIdx, store.slides.length - 1));
 }
 function goSlide(i) {
-  slideIdx = (i + totalSlides) % totalSlides;
-  track.style.transform = `translateX(-${slideIdx * 100}%)`;
-  [...dotsWrap.children].forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+  slideIdx = (i + store.slides.length) % store.slides.length;
+  document.getElementById('slidesTrack').style.transform = `translateX(-${slideIdx * 100}%)`;
+  [...document.getElementById('sliderDots').children].forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
 }
 function moveSlide(step) { goSlide(slideIdx + step); }
-setInterval(() => moveSlide(1), 5500);
+setInterval(() => { if (!isAuthed() && store.slides.length > 1) moveSlide(1); }, 6000);
+function addSlide() {
+  store.slides.push({ tag: 'Berita Baru', title: 'Judul Slide Baru', desc: 'Deskripsi slide baru.', btn: 'Selengkapnya →', href: '#berita', img: store.slides[0].img });
+  slideIdx = store.slides.length - 1; saveStore(); renderSlides();
+}
+function removeCurrentSlide() {
+  if (store.slides.length <= 1) return alert('Minimal 1 slide.');
+  store.slides.splice(slideIdx, 1); slideIdx = 0; saveStore(); renderSlides();
+}
 
+// Berita
 let katAktif = 'all';
-function setKatBerita(k) { katAktif = k; filterBerita(); }
-function filterBerita() {
-  const q = document.getElementById('cariInput').value.toLowerCase().trim();
-  document.querySelectorAll('#newsGrid .news-card').forEach(c => {
-    const matchKat = katAktif === 'all' || c.dataset.kat === katAktif;
-    const matchQ = !q || c.innerText.toLowerCase().includes(q);
-    c.style.display = (matchKat && matchQ) ? 'grid' : 'none';
+function setKatBerita(k) { katAktif = k; renderNews(); }
+function filterBerita() { renderNews(); }
+function renderNews() {
+  const q = (document.getElementById('cariInput').value || '').toLowerCase().trim();
+  const grid = document.getElementById('newsGrid');
+  grid.innerHTML = store.news.map((n, i) => {
+    const matchKat = katAktif === 'all' || n.kat === katAktif;
+    const matchQ = !q || `${n.title} ${n.desc} ${n.kat}`.toLowerCase().includes(q);
+    if (!matchKat || !matchQ) return '';
+    return `
+      <article class="news-card">
+        <img src="${n.img}" alt="${n.title}" onclick="if(isAuthed()) editNewsImage(${i})">
+        <div class="news-body">
+          <div>
+            <div class="news-date">📅 <span contenteditable="${isAuthed()}" oninput="store.news[${i}].date=this.innerText;saveStore()">${n.date}</span> · <span contenteditable="${isAuthed()}" oninput="store.news[${i}].kat=this.innerText;saveStore()">${n.kat}</span></div>
+            <h3 contenteditable="${isAuthed()}" oninput="store.news[${i}].title=this.innerText;saveStore()">${n.title}</h3>
+            <p contenteditable="${isAuthed()}" oninput="store.news[${i}].desc=this.innerText;saveStore()">${n.desc}</p>
+          </div>
+          <div class="news-meta">
+            <span>✍️ <span contenteditable="${isAuthed()}" oninput="store.news[${i}].author=this.innerText;saveStore()">${n.author}</span></span>
+            <span class="admin-only-inline"><button class="btn btn-danger btn-sm" onclick="removeNews(${i})">Hapus</button></span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+function addNews() {
+  store.news.unshift({ date: new Date().toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}), kat: 'Kerja Bakti', title: 'Judul Berita Baru', desc: 'Isi ringkasan berita padukuhan.', author: 'Admin Panggang', img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80' });
+  saveStore(); renderNews();
+}
+function removeNews(i) { store.news.splice(i, 1); saveStore(); renderNews(); }
+
+// Staf
+function renderStaff() {
+  document.getElementById('stafGrid').innerHTML = store.staff.map((s, i) => `
+    <div class="staf-card">
+      <img src="${s.img}" alt="${s.name}" onclick="if(isAuthed()) editStaffImage(${i})">
+      <b contenteditable="${isAuthed()}" oninput="store.staff[${i}].name=this.innerText;saveStore()">${s.name}</b>
+      <small contenteditable="${isAuthed()}" oninput="store.staff[${i}].role=this.innerText;saveStore()">${s.role}</small>
+      <div class="card-tools" style="justify-content:center"><button class="btn btn-danger btn-sm" onclick="removeStaff(${i})">Hapus</button></div>
+    </div>
+  `).join('');
+}
+function addStaff() { store.staff.push({ name: '[Nama Staf Baru]', role: 'Jabatan', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80' }); saveStore(); renderStaff(); }
+function removeStaff(i) { store.staff.splice(i, 1); saveStore(); renderStaff(); }
+
+// Galeri
+function renderGallery() {
+  document.getElementById('galeriStrip').innerHTML = `
+    <div><div style="font-size:28px;font-weight:900">📷 Galeri<br><span style="color:#fde047">FOTO</span></div><small style="color:#e0f2fe">Wilayah, Kegiatan &amp; Sejarah</small></div>
+    ${store.gallery.map((g, i) => `
+      <div style="position:relative">
+        <img src="${g.img}" alt="${g.title}" onclick="isAuthed()?editGalleryImage(${i}):openLB('${g.title.replace(/'/g,'')}','${g.desc.replace(/'/g,'')}')">
+        <div class="card-tools">
+          <button class="btn btn-amber btn-sm" onclick="editGalleryText(${i})">Teks</button>
+          <button class="btn btn-danger btn-sm" onclick="removeGallery(${i})">×</button>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+function addGallery() { store.gallery.push({ title: 'Foto Baru', desc: 'Keterangan foto baru.', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80' }); saveStore(); renderGallery(); }
+function removeGallery(i) { store.gallery.splice(i, 1); saveStore(); renderGallery(); }
+function editGalleryText(i) {
+  const t = prompt('Judul foto:', store.gallery[i].title); if (t === null) return;
+  const d = prompt('Keterangan:', store.gallery[i].desc); if (d === null) return;
+  store.gallery[i].title = t; store.gallery[i].desc = d; saveStore(); renderGallery();
+}
+
+// Statistik otomatis
+function syncStats() {
+  const lk = Math.max(0, parseInt((document.getElementById('statLk').innerText || '0').replace(/\D/g,''), 10) || 0);
+  const pr = Math.max(0, parseInt((document.getElementById('statPr').innerText || '0').replace(/\D/g,''), 10) || 0);
+  store.stats = { lk, pr }; saveStore();
+  const tot = lk + pr || 1;
+  const pctLk = Math.round((lk / tot) * 100);
+  document.getElementById('statTot').textContent = (lk + pr).toLocaleString('id-ID');
+  document.getElementById('ringLk').style.background = `conic-gradient(#06b6d4 0% ${pctLk}%, rgba(255,255,255,0.15) ${pctLk}% 100%)`;
+  document.getElementById('ringPr').style.background = `conic-gradient(#ec4899 0% ${100-pctLk}%, rgba(255,255,255,0.15) ${100-pctLk}% 100%)`;
+}
+
+// Gambar upload/URL
+let imgTarget = null;
+function handleImageClick(el, isEmblem = false) {
+  if (!isAuthed()) return;
+  const key = el.dataset.imgKey;
+  imgTarget = { type: 'key', key, isEmblem };
+  document.getElementById('imgUrlInput').value = store.images[key] || '';
+  document.getElementById('imgFileInput').value = '';
+  document.getElementById('imgModal').showModal();
+}
+function editSlideImage(i) { imgTarget = { type: 'slide', i }; document.getElementById('imgUrlInput').value = store.slides[i].img; document.getElementById('imgModal').showModal(); }
+function editNewsImage(i) { imgTarget = { type: 'news', i }; document.getElementById('imgUrlInput').value = store.news[i].img; document.getElementById('imgModal').showModal(); }
+function editStaffImage(i) { imgTarget = { type: 'staff', i }; document.getElementById('imgUrlInput').value = store.staff[i].img; document.getElementById('imgModal').showModal(); }
+function editGalleryImage(i) { imgTarget = { type: 'gallery', i }; document.getElementById('imgUrlInput').value = store.gallery[i].img; document.getElementById('imgModal').showModal(); }
+
+function previewUploadedImage(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const scale = Math.min(1, 1000 / Math.max(img.width, img.height));
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      document.getElementById('imgUrlInput').value = c.toDataURL('image/jpeg', 0.8);
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function saveImageEdit(e) {
+  e.preventDefault();
+  const url = document.getElementById('imgUrlInput').value.trim(); if (!url || !imgTarget) return;
+  if (imgTarget.type === 'key') store.images[imgTarget.key] = url;
+  if (imgTarget.type === 'slide') store.slides[imgTarget.i].img = url;
+  if (imgTarget.type === 'news') store.news[imgTarget.i].img = url;
+  if (imgTarget.type === 'staff') store.staff[imgTarget.i].img = url;
+  if (imgTarget.type === 'gallery') store.gallery[imgTarget.i].img = url;
+  saveStore(); applyImages(); renderSlides(); renderNews(); renderStaff(); renderGallery();
+  document.getElementById('imgModal').close();
+}
+function applyImages() {
+  Object.entries(store.images).forEach(([k, url]) => {
+    document.querySelectorAll(`[data-img-key="${k}"]`).forEach(el => {
+      if (el.tagName === 'IMG') el.src = url;
+      else el.innerHTML = `<img src="${url}" alt="Logo">`;
+    });
   });
 }
 
-function openModal(jenis) {
-  document.getElementById('modalTitle').textContent = jenis;
-  document.getElementById('modalJenis').value = jenis;
-  document.getElementById('modalForm').showModal();
+// Pengaturan link, peta & warna
+function openLinkEditor() {
+  document.getElementById('cfgMapUrl').value = store.settings.mapUrl;
+  document.getElementById('cfgNavy').value = store.settings.navy;
+  document.getElementById('cfgAmber').value = store.settings.amber;
+  document.getElementById('linkModal').showModal();
 }
-function openLB(t, d) {
-  document.getElementById('lbTitle').textContent = t;
-  document.getElementById('lbDesc').textContent = d;
-  document.getElementById('lbModal').showModal();
-}
-function submitForm(e) {
+function saveSettingsEdit(e) {
   e.preventDefault();
-  alert('Terkirim! No. Tiket: PG-' + Math.floor(1000 + Math.random() * 9000));
-  document.getElementById('modalForm').close();
-  e.target.reset();
+  store.settings.mapUrl = document.getElementById('cfgMapUrl').value.trim() || store.settings.mapUrl;
+  store.settings.navy = document.getElementById('cfgNavy').value;
+  store.settings.amber = document.getElementById('cfgAmber').value;
+  saveStore(); applySettings();
+  document.getElementById('linkModal').close();
+}
+function applySettings() {
+  document.documentElement.style.setProperty('--navy', store.settings.navy);
+  document.documentElement.style.setProperty('--amber', store.settings.amber);
+  document.getElementById('petaUtama').src = store.settings.mapUrl;
+  document.getElementById('petaMini').src = store.settings.mapUrl;
 }
 
-const DATA_KEY = 'panggang_krandegan_data_v1';
-const CRED_KEY = 'panggang_admin_email_cred_v1';
-const LOCK_KEY = 'panggang_admin_lock_v1';
-const SESSION_KEY = 'panggang_admin_session_v1';
-const DEFAULT_EMAIL = 'admin@panggang.id';
-const DEFAULT_PASS_PLAIN = 'Panggang#2026';
+// Teks editable
+document.querySelectorAll('[data-editable]').forEach(el => {
+  const k = el.dataset.editable;
+  if (store.texts[k]) el.innerHTML = store.texts[k];
+  el.addEventListener('input', () => {
+    if (!isAuthed()) return;
+    store.texts[k] = el.innerHTML;
+    saveStore();
+  });
+});
 
+// Auth Admin
 async function sha256(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-
 async function ensureDefaultCred() {
   if (!localStorage.getItem(CRED_KEY)) {
     const hash = await sha256(DEFAULT_EMAIL + ':' + DEFAULT_PASS_PLAIN);
@@ -665,51 +852,34 @@ async function ensureDefaultCred() {
 }
 ensureDefaultCred();
 
-const savedData = JSON.parse(localStorage.getItem(DATA_KEY) || '{}');
-document.querySelectorAll('[data-editable]').forEach(el => {
-  const k = el.getAttribute('data-editable');
-  if (savedData[k]) el.innerHTML = savedData[k];
-  el.contentEditable = 'false';
-});
-
+function isAuthed() {
+  const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+  return !!(s && s.exp && Date.now() < s.exp);
+}
 function applyAuthState() {
-  const sess = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-  const isAuthed = !!(sess && sess.exp && Date.now() < sess.exp);
-  document.body.classList.toggle('admin-auth', isAuthed);
-  if (isAuthed) document.getElementById('adminSessionLabel').textContent = sess.email;
-  document.querySelectorAll('[data-editable]').forEach(el => {
-    el.contentEditable = isAuthed ? 'true' : 'false';
-    el.oninput = isAuthed ? () => {
-      const s = JSON.parse(localStorage.getItem(DATA_KEY) || '{}');
-      s[el.getAttribute('data-editable')] = el.innerHTML;
-      localStorage.setItem(DATA_KEY, JSON.stringify(s));
-    } : null;
-  });
+  const authed = isAuthed();
+  document.body.classList.toggle('admin-auth', authed);
+  const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+  if (authed && s) document.getElementById('adminSessionLabel').textContent = s.email;
+  document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = authed ? 'true' : 'false');
+  document.getElementById('statLk').contentEditable = authed ? 'true' : 'false';
+  document.getElementById('statPr').contentEditable = authed ? 'true' : 'false';
+  renderSlides(); renderNews(); renderStaff(); renderGallery();
 }
-applyAuthState();
-
-function openLoginModal() {
-  document.getElementById('loginErr').style.display = 'none';
-  document.getElementById('loginModal').showModal();
-}
-
+function openLoginModal() { document.getElementById('loginErr').style.display = 'none'; document.getElementById('loginModal').showModal(); }
 async function submitLogin(e) {
   e.preventDefault();
   const errEl = document.getElementById('loginErr');
   const lock = JSON.parse(localStorage.getItem(LOCK_KEY) || '{"fails":0,"until":0}');
   if (Date.now() < lock.until) {
-    const sisa = Math.ceil((lock.until - Date.now()) / 1000);
-    errEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sisa} detik.`;
-    errEl.style.display = 'block';
-    return;
+    errEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${Math.ceil((lock.until - Date.now())/1000)} detik.`;
+    errEl.style.display = 'block'; return;
   }
   await ensureDefaultCred();
   const cred = JSON.parse(localStorage.getItem(CRED_KEY));
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
   const pass = document.getElementById('loginPass').value;
-  const hash = await sha256(email + ':' + pass);
-
-  if (email === cred.email && hash === cred.hash) {
+  if (email === cred.email && await sha256(email + ':' + pass) === cred.hash) {
     localStorage.removeItem(LOCK_KEY);
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email, exp: Date.now() + 2 * 60 * 60 * 1000 }));
     document.getElementById('loginModal').close();
@@ -717,22 +887,36 @@ async function submitLogin(e) {
     applyAuthState();
   } else {
     lock.fails += 1;
-    if (lock.fails >= 3) {
-      lock.until = Date.now() + 60 * 1000;
-      lock.fails = 0;
-      errEl.textContent = 'Email atau password salah 3 kali. Dikunci 60 detik.';
-    } else {
-      errEl.textContent = `Email atau password salah (${lock.fails}/3).`;
-    }
+    if (lock.fails >= 3) { lock.until = Date.now() + 60000; lock.fails = 0; errEl.textContent = 'Salah 3 kali. Dikunci 60 detik.'; }
+    else errEl.textContent = `Email atau password salah (${lock.fails}/3).`;
     localStorage.setItem(LOCK_KEY, JSON.stringify(lock));
     errEl.style.display = 'block';
   }
 }
+function logoutAdmin() { sessionStorage.removeItem(SESSION_KEY); applyAuthState(); }
 
-function logoutAdmin() {
-  sessionStorage.removeItem(SESSION_KEY);
-  applyAuthState();
+function exportJSON() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' }));
+  a.download = 'panggang-web-backup.json'; a.click();
 }
+function importJSON(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { store = JSON.parse(r.result); saveStore(); location.reload(); } catch { alert('JSON tidak valid.'); } };
+  r.readAsText(f);
+}
+function resetAllData() { if (confirm('Reset semua perubahan web ke awal?')) { localStorage.removeItem(STORE_KEY); location.reload(); } }
+
+// Warga modal
+function openModal(j) { document.getElementById('modalTitle').textContent = j; document.getElementById('modalJenis').value = j; document.getElementById('modalForm').showModal(); }
+function openLB(t, d) { document.getElementById('lbTitle').textContent = t; document.getElementById('lbDesc').textContent = d; document.getElementById('lbModal').showModal(); }
+function submitForm(e) { e.preventDefault(); alert('Terkirim! No. Tiket: PG-' + Math.floor(1000 + Math.random()*9000)); document.getElementById('modalForm').close(); e.target.reset(); }
+
+// Init
+document.getElementById('statLk').textContent = store.stats.lk;
+document.getElementById('statPr').textContent = store.stats.pr;
+applySettings(); applyImages(); syncStats(); applyAuthState();
 </script>
 </body>
 </html>
